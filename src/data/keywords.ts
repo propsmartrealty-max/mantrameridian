@@ -2191,14 +2191,14 @@ export function resolveRouteKeywords(pathname: string): ResolvedRouteKeywords {
       "Mantra Riverside RERA registration",
       "Mantra Balewadi RERA approvals",
       "MahaRERA P52100045688 certificate",
-      "PropSmart Realty A031262401295",
+      "MahaRERA Agent A031262401295",
       "Mantra Meridian legal title clearance",
       "Mantra Meridian possession June 2028"
     ];
     return {
       targetKeywords: kw.join(', '),
-      brandAliases: "Mantra Meridian RERA P52100045688, Mantra Riverside RERA, Mantra Balewadi RERA, PropSmart Realty A031262401295",
-      searchAuthority: "MahaRERA P52100045688 | PropSmart Realty A031262401295 | Mantra Meridian Balewadi",
+      brandAliases: "Mantra Meridian RERA P52100045688, Mantra Riverside RERA, Mantra Balewadi RERA, MahaRERA Agent A031262401295",
+      searchAuthority: "MahaRERA P52100045688 | Agent A031262401295 | Mantra Meridian Balewadi",
       edgeKeywordsHeader: "mantra meridian, mantra balewadi, mantra riverside, mantra riverside balewadi, mantra meridian balewadi",
       keywordsList: kw
     };

@@ -116,8 +116,6 @@ import DualBrandLockup from '../Brand/DualBrandLockup.astro';
               <span class="px-2 py-0.5 bg-champagne/10 border border-champagne/30 text-champagne text-[11px] font-mono tracking-wider uppercase">
                 Authorized Channel Partner
               </span>
-              <strong class="text-architectural-white font-medium">{projectData.channelPartner.name}</strong>
-              <span class="text-concrete/40">•</span>
               <span class="text-champagne font-mono font-semibold">MahaRERA Reg. No.: {projectData.channelPartner.reraNumber}</span>
             </div>
           </div>
@@ -244,7 +242,7 @@ import DualBrandLockup from '../Brand/DualBrandLockup.astro';
     {/* Bottom Copyright & Colophon */}
     <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-concrete/50">
       <div>
-        © {new Date().getFullYear()} Mantra Properties. Marketed by Authorized Channel Partner: <strong class="text-architectural-white/90 font-medium">PropSmart Realty</strong> (MahaRERA: <span class="text-champagne font-mono">{projectData.channelPartner.reraNumber}</span>). Project MahaRERA: <span class="text-champagne font-mono">{projectData.reraNumber}</span>. All Rights Reserved.
+        © {new Date().getFullYear()} Mantra Properties. Marketed by Authorized Channel Partner (MahaRERA: <span class="text-champagne font-mono">{projectData.channelPartner.reraNumber}</span>). Project MahaRERA: <span class="text-champagne font-mono">{projectData.reraNumber}</span>. All Rights Reserved.
       </div>
       <nav aria-label="Legal and Compliance Links" class="flex flex-wrap items-center gap-6">
         <a href="/privacy-policy/" class="hover:text-champagne transition-colors">Privacy Policy</a>

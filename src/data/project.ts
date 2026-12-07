@@ -72,7 +72,7 @@ export const projectData: ProjectData = {
   reraNumber: "P52100045688",
   reraRegistrationUrl: "https://maharera.mahaonline.gov.in/",
   channelPartner: {
-    name: "PropSmart Realty",
+    name: "Authorized Channel Partner",
     reraNumber: "A031262401295",
     reraRegistrationUrl: "https://maharera.mahaonline.gov.in/"
   },
@@ -91,7 +91,7 @@ export const projectData: ProjectData = {
   openSpacePercentage: "75%+",
   towers: "Iconic High-Rise Towers",
   floors: "G + Podium + 28 Floors",
-  disclaimer: "All the designs, images, specifications and other details are purely indicative in nature and the intended recipient should note that these are to be treated as purely provisional and informative. We reserve the right to modify / amend / alter any of the aforesaid in the best interest of the development and as per RERA regulations. The contents herein should not be construed as an offer / invitation to offer / contract. Any party desirous / interested in the project needs to enter into an Agreement to Sale. Marketed & Promoted by Authorized Channel Partner: PropSmart Realty (MahaRERA Reg. No. A031262401295). Project MahaRERA No. P52100045688.",
+  disclaimer: "All the designs, images, specifications and other details are purely indicative in nature and the intended recipient should note that these are to be treated as purely provisional and informative. We reserve the right to modify / amend / alter any of the aforesaid in the best interest of the development and as per RERA regulations. The contents herein should not be construed as an offer / invitation to offer / contract. Any party desirous / interested in the project needs to enter into an Agreement to Sale. Marketed & Promoted by Authorized Channel Partner (MahaRERA Reg. No. A031262401295). Project MahaRERA No. P52100045688.",
   ogImage: "https://mantrameridianriverside.com/assets/mantra-meridian-hero.webp",
   heroSliderImages: [
     "/assets/mantra-meridian-hero.webp",
