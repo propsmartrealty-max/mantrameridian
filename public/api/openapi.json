@@ -64,7 +64,7 @@
         }
       }
     },
-    "/api/gemini": {
+    "/api/gemini/": {
       "get": {
         "operationId": "getGeminiConciergeStatus",
         "summary": "Gemini AI Property Concierge metadata and health status",

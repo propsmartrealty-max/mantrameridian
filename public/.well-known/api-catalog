@@ -52,7 +52,7 @@
       ]
     },
     {
-      "anchor": "https://mantrameridianriverside.com/api/gemini",
+      "anchor": "https://mantrameridianriverside.com/api/gemini/",
       "service-desc": [
         {
           "href": "https://mantrameridianriverside.com/api/openapi.json",
@@ -67,7 +67,7 @@
       ],
       "status": [
         {
-          "href": "https://mantrameridianriverside.com/api/gemini",
+          "href": "https://mantrameridianriverside.com/api/gemini/",
           "type": "application/json"
         }
       ]

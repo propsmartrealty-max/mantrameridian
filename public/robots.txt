@@ -12,6 +12,7 @@ Allow: /
 Allow: /api/oembed.json
 Disallow: /api/enquiry
 Disallow: /api/edge-telemetry
+Disallow: /api/gemini
 Disallow: /_worker.js
 Disallow: /cdn-cgi/
 
@@ -28,6 +29,7 @@ Allow: /*.xml
 Allow: /*.json
 Disallow: /api/enquiry
 Disallow: /api/edge-telemetry
+Disallow: /api/gemini
 Disallow: /cdn-cgi/
 
 User-agent: Googlebot-Image
