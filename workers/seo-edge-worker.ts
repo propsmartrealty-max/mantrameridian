@@ -832,7 +832,7 @@ export default {
       const canonicalUrl = `https://mantrameridianriverside.com${canonicalPath}`;
       response.headers.set(
         'Link',
-        `<${canonicalUrl}>; rel="canonical", </assets/mantra-meridian-hero.webp>; rel=preload; as=image; type="image/webp"; fetchpriority=high, <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin`
+        `<${canonicalUrl}>; rel="canonical", </.well-known/api-catalog>; rel="api-catalog", </api/openapi.json>; rel="service-desc", </llms.txt>; rel="service-doc", </.well-known/openid-configuration>; rel="describedby", </assets/mantra-meridian-hero.webp>; rel=preload; as=image; type="image/webp"; fetchpriority=high, <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin`
       );
     }
 

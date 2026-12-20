@@ -1,0 +1,25 @@
+{
+  "issuer": "https://mantrameridianriverside.com",
+  "authorization_endpoint": "https://mantrameridianriverside.com/mantra-meridian-riverside/documents/",
+  "token_endpoint": "https://mantrameridianriverside.com/api/enquiry",
+  "jwks_uri": "https://mantrameridianriverside.com/.well-known/jwks.json",
+  "scopes_supported": [
+    "openid",
+    "profile",
+    "email",
+    "read:property-status"
+  ],
+  "response_types_supported": [
+    "code",
+    "token"
+  ],
+  "grant_types_supported": [
+    "authorization_code",
+    "client_credentials"
+  ],
+  "token_endpoint_auth_methods_supported": [
+    "client_secret_post",
+    "none"
+  ],
+  "service_documentation": "https://mantrameridianriverside.com/api/openapi.json"
+}

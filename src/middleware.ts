@@ -202,13 +202,16 @@ export const onRequest = defineMiddleware(async (context, next) => {
     );
   }
 
-  // 103 Early Hints link headers for fast edge browser pre-warming
+  // 103 Early Hints & RFC 8288 / RFC 9727 Agent Discovery Link headers
   const acceptHeader = request.headers.get('accept') || '';
+  const discoveryLinks = '</.well-known/api-catalog>; rel="api-catalog", </api/openapi.json>; rel="service-desc", </llms.txt>; rel="service-doc", </.well-known/openid-configuration>; rel="describedby"';
   if (acceptHeader.includes('text/html')) {
     response.headers.set(
       'Link',
-      '</assets/mantra-meridian-hero.webp>; rel=preload; as=image; type="image/webp"; fetchpriority=high, <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin'
+      `${discoveryLinks}, </assets/mantra-meridian-hero.webp>; rel=preload; as=image; type="image/webp"; fetchpriority=high, <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin`
     );
+  } else {
+    response.headers.set('Link', discoveryLinks);
   }
 
   // Ensure Verified White Bots receive explicit indexing signals (keep /properties/* noindex, follow)
