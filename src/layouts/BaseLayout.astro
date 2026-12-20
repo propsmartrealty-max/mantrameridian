@@ -177,8 +177,8 @@ const coreGraph: any[] = [
       "@type": "RealEstateAgent",
       "@id": "https://mantrameridianriverside.com/#organization",
       "name": "Mantra Meridian Riverside",
-      "alternateName": meridianKeywordEcosystem.brandKeywords,
-      "disambiguatingDescription": "Primary official digital authority and sales representation for Mantra Balewadi, Mantra Meridian, Mantra Meridian Balewadi, Mantra Riverside Balewadi, Mantra Riverride Balewadi, and Mantra Meridian Riverside Balewadi in Pune, Maharashtra.",
+      "alternateName": ["Mantra Meridian", "Mantra Meridian Balewadi", "Mantra Riverside Balewadi"],
+      "disambiguatingDescription": "Official digital portal for Mantra Meridian Riverside in Balewadi, Pune by Mantra Properties.",
       "legalName": "Mantra Properties",
       "url": "https://mantrameridianriverside.com/",
       "image": "https://mantrameridianriverside.com/assets/mantra-meridian-hero.webp",
@@ -367,8 +367,8 @@ const coreGraph: any[] = [
       "additionalType": "https://schema.org/HousingDevelopment",
       "category": "housing_development",
       "name": "Mantra Meridian Riverside",
-      "alternateName": meridianKeywordEcosystem.brandKeywords,
-      "disambiguatingDescription": "Official 8-acre riverside residential landmark known as Mantra Meridian, Mantra Balewadi, Mantra Meridian Balewadi, Mantra Riverside Balewadi, Mantra Riverride Balewadi, and Mantra Meridian Riverside Balewadi in Balewadi, Pune.",
+      "alternateName": ["Mantra Meridian", "Mantra Meridian Balewadi", "Mantra Riverside Balewadi"],
+      "disambiguatingDescription": "Official 8-acre riverside residential landmark in Balewadi, Pune by Mantra Properties.",
       "description": `${projectData.name} - ${projectData.tagline}. 8-acre luxury residential community in Balewadi, Pune offering 2, 3, 4 BHK apartments and signature 3 BHK duplexes. MahaRERA P52100045688.`,
       "knowsAbout": [
         "Luxury Riverfront Living in Balewadi Pune",
@@ -880,7 +880,7 @@ const coreGraph: any[] = [
       "@id": "https://mantrameridianriverside.com/#website",
       "url": "https://mantrameridianriverside.com/",
       "name": "Mantra Meridian Riverside Balewadi",
-      "alternateName": meridianKeywordEcosystem.brandKeywords,
+      "alternateName": ["Mantra Meridian", "Mantra Meridian Balewadi", "Mantra Riverside Balewadi"],
       "publisher": {
         "@id": "https://mantrameridianriverside.com/#organization"
       },
@@ -1086,8 +1086,8 @@ const bingSiteVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION || i
     <link rel="alternate" hreflang="x-default" href={computedCanonical} />
     {noindex ? (
       <>
-        <meta name="robots" content="noindex, nofollow" />
-        <meta name="googlebot" content="noindex, nofollow" />
+        <meta name="robots" content="noindex, follow" />
+        <meta name="googlebot" content="noindex, follow" />
       </>
     ) : (
       <>

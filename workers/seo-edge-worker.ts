@@ -788,14 +788,6 @@ export default {
               }
             }
           }
-        })
-        // 6H. Static Semantic Fallback for Googlebot and Search Crawlers
-        .on('body', {
-          element(body: any) {
-            if (botInfo.isWhiteBot) {
-              body.append(NOSCRIPT_GOOGLEBOT_FALLBACK, { html: true });
-            }
-          }
         });
 
       response = rewriter.transform(response);
