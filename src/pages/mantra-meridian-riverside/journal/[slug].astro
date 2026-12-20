@@ -23,85 +23,106 @@ const relatedArticles = journalArticles.filter((a) =>
   article.relatedSlugs.includes(a.slug)
 );
 
-// Structured Data for Article
+const computedTitle = article.seoTitle
+  ? article.seoTitle
+  : (article.title.length <= 55 ? article.title : `${article.title.slice(0, 52).trim()}...`);
+
+// Structured Data for Article + Optional Article-Level FAQPage
 const articleSchema = {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": article.title,
-  "description": article.summary,
-  "image": [article.heroImage],
-  "datePublished": "2026-08-01T08:00:00+05:30",
-  "dateModified": "2026-08-15T12:00:00+05:30",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": `https://mantrameridianriverside.com/mantra-meridian-riverside/journal/${article.slug}/`
-  },
-  "author": [{
-    "@type": "Organization",
-    "name": article.author,
-    "url": "https://mantrameridianriverside.com"
-  }],
-  "publisher": {
-    "@type": "Organization",
-    "name": "Mantra Meridian Riverside",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://mantrameridianriverside.com/icon-512.png",
-      "width": 512,
-      "height": 512
-    }
-  }
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": article.title,
+      "description": article.summary,
+      "image": [`https://mantrameridianriverside.com${article.heroImage}`],
+      "datePublished": article.isoDate || "2026-08-01T08:00:00+05:30",
+      "dateModified": "2026-12-20T12:00:00+05:30",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": `https://mantrameridianriverside.com/mantra-meridian-riverside/journal/${article.slug}/`
+      },
+      "author": [{
+        "@type": "Organization",
+        "name": article.author,
+        "url": "https://mantrameridianriverside.com/"
+      }],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mantra Meridian Riverside",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mantrameridianriverside.com/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      }
+    },
+    ...(article.faqs && article.faqs.length > 0 ? [{
+      "@type": "FAQPage",
+      "mainEntity": article.faqs.map((f) => ({
+        "@type": "Question",
+        "name": f.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": f.answer
+        }
+      }))
+    }] : [])
+  ]
 };
 ---
 
 <BaseLayout
-  title={`${article.title} | Mantra Meridian Journal`}
+  title={computedTitle}
   description={article.summary}
-  keywords={`${article.title}, ${article.category} Balewadi, ${meridianKeywordEcosystem.brandKeywords.slice(0, 4).join(', ')}, West Pune real estate, MahaRERA P52100045688`}
+  keywords={`${article.title}, ${article.category} Balewadi, Mantra Meridian Riverside, West Pune real estate, MahaRERA P52100045688`}
   ogImage={article.heroImage}
   customSchema={articleSchema}
 >
-  <article class="pt-32 pb-24 px-6 md:px-12 max-w-4xl mx-auto space-y-12">
+  <article class="pt-32 pb-24 px-6 md:px-12 max-w-4xl mx-auto space-y-12" itemscope itemtype="https://schema.org/Article">
     
     <Breadcrumbs items={[
-      { name: "Journal", url: "/mantra-meridian-riverside/journal" },
+      { name: "Journal", url: "/mantra-meridian-riverside/journal/" },
       { name: article.title }
     ]} />
 
     {/* Article Header */}
-    <div class="space-y-4">
+    <header class="space-y-4">
       <div class="flex items-center gap-3 text-xs font-mono text-champagne uppercase tracking-widest">
-        <span>{article.category}</span>
+        <span itemprop="articleSection">{article.category}</span>
         <span>•</span>
-        <span>{article.publishDate}</span>
+        <time datetime={article.isoDate || "2026-08-01"} itemprop="datePublished">{article.publishDate}</time>
         <span>•</span>
         <span>{article.readTime}</span>
       </div>
 
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl text-architectural-white font-normal leading-tight">
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl text-architectural-white font-normal leading-tight" itemprop="headline">
         {article.title}
       </h1>
 
-      <p class="font-serif text-xl sm:text-2xl text-champagne-light italic font-light leading-relaxed">
+      <p class="font-serif text-xl sm:text-2xl text-champagne-light italic font-light leading-relaxed" itemprop="description">
         {article.subtitle}
       </p>
 
       <div class="pt-2 text-xs text-concrete/70 font-mono">
-        Authored by {article.author}
+        Authored by <span itemprop="author">{article.author}</span>
       </div>
-    </div>
+    </header>
 
     {/* Lead Image */}
-    <div class="w-full aspect-[16/9] overflow-hidden border border-white/10 shadow-luxury">
+    <figure class="w-full aspect-[16/9] overflow-hidden border border-white/10 shadow-luxury">
       <img
         src={article.heroImage}
         alt={article.title}
         class="w-full h-full object-cover object-center"
+        itemprop="image"
       />
-    </div>
+      <figcaption class="sr-only">{article.title} — Mantra Meridian Riverside Balewadi, Pune</figcaption>
+    </figure>
 
     {/* Key Takeaways Box */}
-    <div class="p-6 md:p-8 bg-obsidian-card border border-champagne/30 space-y-4">
+    <aside aria-label="Essential Takeaways" class="p-6 md:p-8 bg-obsidian-card border border-champagne/30 space-y-4">
       <span class="label-architectural text-xs text-champagne block">ESSENTIAL TAKEAWAYS</span>
       <ul class="space-y-2.5 text-xs sm:text-sm text-concrete">
         {article.keyTakeaways.map((takeaway) => (
@@ -111,14 +132,54 @@ const articleSchema = {
           </li>
         ))}
       </ul>
-    </div>
+    </aside>
 
     {/* Article Body */}
-    <div class="space-y-6 text-concrete/90 leading-relaxed text-sm sm:text-base font-light">
+    <section aria-label="Editorial Analysis" class="space-y-6 text-concrete/90 leading-relaxed text-sm sm:text-base font-light" itemprop="articleBody">
       {article.content.map((paragraph) => (
         <p class="leading-relaxed">{paragraph}</p>
       ))}
-    </div>
+    </section>
+
+    {/* Native HTML5 Article FAQ (if defined) */}
+    {article.faqs && article.faqs.length > 0 && (
+      <section aria-label="Article Frequently Asked Questions" class="space-y-4 pt-6 border-t border-white/10">
+        <span class="label-architectural text-xs text-champagne">KEY QUESTIONS ANSWERED</span>
+        <div class="space-y-3">
+          {article.faqs.map((faq) => (
+            <details class="group p-5 bg-obsidian-card border border-white/10 open:border-champagne/40 transition-colors">
+              <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base font-serif text-architectural-white font-medium">
+                <span>{faq.question}</span>
+                <span class="text-champagne text-xs font-mono group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="pt-3 text-xs sm:text-sm text-concrete/85 leading-relaxed border-t border-white/5 mt-3">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {/* Verified Entity Reference Strip (HTML5 dl/dt/dd) */}
+    <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 bg-obsidian-card border border-white/10 text-xs">
+      <div>
+        <dt class="text-[10px] font-mono uppercase text-concrete/60">Project</dt>
+        <dd class="text-architectural-white font-medium mt-0.5">Mantra Meridian Riverside</dd>
+      </div>
+      <div>
+        <dt class="text-[10px] font-mono uppercase text-concrete/60">MahaRERA ID</dt>
+        <dd class="text-champagne font-mono font-semibold mt-0.5">P52100045688</dd>
+      </div>
+      <div>
+        <dt class="text-[10px] font-mono uppercase text-concrete/60">Micro-Market</dt>
+        <dd class="text-architectural-white font-medium mt-0.5">Balewadi, Pune 411045</dd>
+      </div>
+      <div>
+        <dt class="text-[10px] font-mono uppercase text-concrete/60">Starting Price</dt>
+        <dd class="text-champagne font-medium mt-0.5">₹1.29 Cr* Onwards</dd>
+      </div>
+    </dl>
 
     {/* In-article CTA */}
     <div class="p-8 bg-obsidian-surface border border-champagne/30 text-center space-y-4 my-12">

@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Navigation/Breadcrumbs.astro';
+import ReraVerificationCard from '../../components/Trust/ReraVerificationCard.astro';
+
+export const prerender = true;
+
+const clpMilestones = [
+  { stage: "01. Booking & Allotment", percent: "10%", note: "Token + Agreement for Sale execution (MahaRERA mandate)" },
+  { stage: "02. Plinth & Podium Completion", percent: "15%", note: "Foundation, excavation & dual-podium structural deck" },
+  { stage: "03. Progressive RCC Slabs (Floors 1–10)", percent: "20%", note: "Monolithic Mivan formwork slab casting milestones" },
+  { stage: "04. Progressive RCC Slabs (Floors 11–20)", percent: "20%", note: "Mid-rise structural slab milestones" },
+  { stage: "05. Top Slabs & Terrace (Floors 21–32)", percent: "15%", note: "Superstructure top-out & overhead tank casting" },
+  { stage: "06. Internal Finishes & MEP", percent: "15%", note: "Flooring, acoustic glazing, plumbing, electrical & lifts" },
+  { stage: "07. Occupancy Certificate & Handover", percent: "5%", note: "Final OC receipt & physical key handover (June 2028)" }
+];
+---
+
+<BaseLayout
+  title="Mantra Meridian Payment Plan [CLP & Stamp Duty] Pune"
+  description="Official Construction-Linked Payment (CLP) schedule, 7% Pune Stamp Duty, ₹30,000 Registration, and 5% GST breakdown for Mantra Meridian Riverside Balewadi."
+  keywords="Mantra Meridian payment plan, Mantra Meridian CLP schedule, Mantra Meridian stamp duty GST, Mantra Meridian Balewadi booking amount"
+>
+  <main class="pt-32 pb-24 px-6 md:px-12 max-w-6xl mx-auto space-y-14">
+    <Breadcrumbs items={[
+      { name: "Mantra Meridian Riverside", url: "/mantra-meridian-riverside/" },
+      { name: "Payment Plan & Statutory Taxes" }
+    ]} />
+
+    <header class="max-w-4xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-champagne/10 border border-champagne/30 text-champagne text-xs font-mono tracking-widest uppercase">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>MAHARERA ALIGNED CONSTRUCTION-LINKED PLAN (CLP)</span>
+      </div>
+      <h1 class="font-display text-4xl sm:text-6xl text-architectural-white font-normal leading-tight">
+        Payment Schedule<br />
+        <span class="text-champagne font-light italic font-serif">&amp; Statutory Cost Matrix.</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-concrete leading-relaxed max-w-2xl">
+        Transparent milestone-based disbursements compliant with MahaRERA (<strong class="text-champagne font-mono">P52100045688</strong>), alongside Pune Stamp Duty (7%), Registration (₹30,000), and GST (5%).
+      </p>
+    </header>
+
+    {/* CLP Milestone Table */}
+    <section aria-label="Construction Linked Payment Milestones" class="space-y-4">
+      <h2 class="font-serif text-2xl sm:text-3xl text-architectural-white">Standard CLP Slab Disbursement Schedule</h2>
+      <div class="overflow-x-auto border border-white/10 bg-obsidian-card">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse" aria-label="CLP Payment Milestones">
+          <thead>
+            <tr class="border-b border-white/10 bg-obsidian-surface text-champagne font-mono uppercase text-[11px]">
+              <th scope="col" class="py-3.5 px-4">Construction Milestone</th>
+              <th scope="col" class="py-3.5 px-4">Tranche %</th>
+              <th scope="col" class="py-3.5 px-4">Engineering &amp; Statutory Trigger</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            {clpMilestones.map((m) => (
+              <tr>
+                <th scope="row" class="py-3.5 px-4 font-medium text-architectural-white">{m.stage}</th>
+                <td class="py-3.5 px-4 font-mono text-champagne font-semibold">{m.percent}</td>
+                <td class="py-3.5 px-4 text-concrete/85">{m.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {/* Interactive HTML5 Statutory Cost Calculator */}
+    <section aria-label="Statutory Tax Calculator" class="p-6 sm:p-8 bg-obsidian-card border border-champagne/30 space-y-6">
+      <div>
+        <span class="label-architectural text-xs text-champagne">INTERACTIVE ESTIMATOR</span>
+        <h2 class="font-serif text-2xl text-architectural-white mt-1">All-Inclusive Pune Statutory Tax Breakdown</h2>
+      </div>
+
+      <form class="grid grid-cols-1 md:grid-cols-2 gap-6 items-end" onsubmit="return false;">
+        <div class="space-y-2">
+          <label for="unit-select" class="block text-xs font-mono uppercase text-concrete">Select Residence Typology</label>
+          <select id="unit-select" class="w-full bg-obsidian-surface border border-white/15 px-4 py-3 text-sm text-architectural-white">
+            <option value="12900000">2 BHK Contemporary (785–845 sq.ft.) — ₹1.29 Cr*</option>
+            <option value="17500000">3 BHK Signature (1,120–1,240 sq.ft.) — ₹1.75 Cr*</option>
+            <option value="22500000">3 BHK Sky Duplex (1,580–1,740 sq.ft.) — ₹2.25 Cr*</option>
+            <option value="28500000">4 BHK Grand Estate (1,920–2,180 sq.ft.) — ₹2.85 Cr*</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 bg-obsidian-surface border border-white/10">
+            <span class="text-[10px] font-mono text-concrete/60 block">Stamp Duty (7%)</span>
+            <output id="out-stamp" class="text-champagne font-mono font-semibold text-sm">₹9,03,000</output>
+          </div>
+          <div class="p-3 bg-obsidian-surface border border-white/10">
+            <span class="text-[10px] font-mono text-concrete/60 block">GST (5%)</span>
+            <output id="out-gst" class="text-champagne font-mono font-semibold text-sm">₹6,45,000</output>
+          </div>
+          <div class="p-3 bg-obsidian-surface border border-white/10">
+            <span class="text-[10px] font-mono text-concrete/60 block">Registration</span>
+            <output id="out-reg" class="text-architectural-white font-mono font-semibold text-sm">₹30,000</output>
+          </div>
+          <div class="p-3 bg-obsidian-surface border border-champagne/40">
+            <span class="text-[10px] font-mono text-concrete/60 block">Est. All-In</span>
+            <output id="out-total" class="text-emerald-400 font-mono font-semibold text-sm">₹1.45 Cr*</output>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <ReraVerificationCard />
+  </main>
+
+  <script is:inline>
+    (function () {
+      const sel = document.getElementById('unit-select');
+      const outStamp = document.getElementById('out-stamp');
+      const outGst = document.getElementById('out-gst');
+      const outTotal = document.getElementById('out-total');
+
+      function update() {
+        const base = Number(sel.value || 12900000);
+        const stamp = Math.round(base * 0.07);
+        const gst = Math.round(base * 0.05);
+        const reg = 30000;
+        const totalCr = ((base + stamp + gst + reg) / 10000000).toFixed(2);
+        outStamp.textContent = '₹' + stamp.toLocaleString('en-IN');
+        outGst.textContent = '₹' + gst.toLocaleString('en-IN');
+        outTotal.textContent = '₹' + totalCr + ' Cr*';
+      }
+
+      if (sel) {
+        sel.addEventListener('change', update);
+        update();
+      }
+    })();
+  </script>
+</BaseLayout>

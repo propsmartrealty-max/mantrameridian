@@ -1,16 +1,19 @@
 export interface JournalArticle {
   slug: string;
   title: string;
+  seoTitle?: string; // Strictly <=55 chars for 0% SERP truncation
   subtitle: string;
   category: "Balewadi" | "Architecture" | "Lifestyle" | "Real Estate" | "Investment" | "Buyer Guides";
   author: string;
   publishDate: string;
+  isoDate?: string;
   readTime: string;
   heroImage: string;
   summary: string;
   content: string[]; // Structured paragraphs/subheads
   keyTakeaways: string[];
   relatedSlugs: string[];
+  faqs?: { question: string; answer: string }[];
 }
 
 export const journalArticles: JournalArticle[] = [
@@ -262,6 +265,180 @@ export const journalArticles: JournalArticle[] = [
       "Finally, developer credibility and statutory compliance provide total peace of mind. Mantra Meridian Riverside is fully sanctioned under MahaRERA registration number P52100045688 with committed June 2028 possession. Backed by Mantra Properties' track record of punctuality and construction excellence, Meridian stands apart as West Pune's definitive benchmark in riverside luxury."
     ],
     relatedSlugs: ["balewadi-vs-baner-real-estate-comparison", "why-balewadi-emerging-luxury-destination-pune", "pune-real-estate-market-outlook-2026-luxury-investment-guide"]
+  },
+  {
+    slug: "mantra-meridian-riverside-balewadi-complete-buyer-guide-2026",
+    title: "Mantra Meridian Riverside Balewadi: The Complete 2026 Buyer & Investor Dossier",
+    seoTitle: "Mantra Meridian Balewadi 2026 Buyer Guide & Cost Matrix",
+    subtitle: "Everything homebuyers need to know about RERA P52100045688, sanctioned carpet areas, Mivan construction, and all-inclusive pricing.",
+    category: "Buyer Guides",
+    author: "Meridian Architectural Research Cell",
+    publishDate: "December 2026",
+    isoDate: "2026-12-15T09:00:00+05:30",
+    readTime: "9 min read",
+    heroImage: "/assets/images/properties/mantra-meridian-gallery-344980877.webp",
+    summary: "An exhaustive, due-diligence buyer's dossier on Mantra Meridian Riverside in Balewadi, Pune—covering exact RERA carpet dimensions, CLP payment schedules, bank APF approvals, and June 2028 handover milestones.",
+    keyTakeaways: [
+      "MahaRERA Registration P52100045688 with sanctioned target possession in June 2028",
+      "4 residential typologies from ₹1.29 Cr* (2 BHK 785-845 sq.ft.) to ₹2.85 Cr*+ (4 BHK 1,920-2,180 sq.ft.)",
+      "8-acre low-density estate with 75%+ open space and a 500-metre private Mula riverfront boardwalk",
+      "Approved by SBI, HDFC, ICICI, Axis Bank, and Bank of Baroda with transparent Construction-Linked Plans"
+    ],
+    content: [
+      "Selecting a luxury residence in West Pune requires looking beyond marketing brochures to verify land parcel scale, sanctioned RERA carpet efficiency, structural engineering, and long-term microclimate resilience. Mantra Meridian Riverside in Balewadi (MahaRERA: P52100045688) has emerged as the flagship riverfront benchmark because every foundational metric withstands institutional scrutiny.",
+      "Spread across 8 contiguous acres on Balewadi Village Road along the Mula River, the masterplan preserves over 75% of ground area as vehicle-free botanical gardens, sports courts, and a 500-metre landscaped river promenade. Unlike landlocked high-rises where towers overlook neighboring concrete facades, Meridian's north-eastern orientation captures uninterrupted riparian views and natural river breeze.",
+      "Buyers can choose across four distinct configurations tailored to different household stages: 2 BHK Contemporary Homes (785–845 sq.ft. carpet, from ₹1.29 Cr*), 3 BHK Signature Residences (1,120–1,240 sq.ft. carpet, from ₹1.75 Cr*), rare 3 BHK Signature Sky Duplexes featuring 20-foot double-height living salons (1,580–1,740 sq.ft., from ₹2.25 Cr*), and 4 BHK Grand Estates with private elevator foyers (1,920–2,180 sq.ft., from ₹2.85 Cr*).",
+      "From a financial planning standpoint, purchases follow a MahaRERA-aligned Construction-Linked Payment (CLP) schedule—starting at 10% on booking and Agreement for Sale, with subsequent disbursements linked to plinth, progressive RCC slab milestones, and final Possession/OC. Pre-approved home loans (APF) from SBI, HDFC, ICICI, and Axis Bank streamline sanction timelines for both salaried executives and NRI buyers."
+    ],
+    relatedSlugs: ["mivan-aluminum-formwork-construction-mantra-meridian", "pune-metro-line-3-balewadi-stadium-station-real-estate-impact"],
+    faqs: [
+      {
+        question: "What is the exact carpet area and starting price of 2 BHK and 3 BHK at Mantra Meridian Balewadi?",
+        answer: "2 BHK homes offer 785–845 sq.ft. RERA carpet starting from ₹1.29 Cr*, while 3 BHK homes offer 1,120–1,240 sq.ft. RERA carpet starting from ₹1.75 Cr*."
+      },
+      {
+        question: "When is the sanctioned possession date under MahaRERA P52100045688?",
+        answer: "The MahaRERA-sanctioned target possession date for Mantra Meridian Riverside is June 2028."
+      }
+    ]
+  },
+  {
+    slug: "mula-riverfront-development-pune-balewadi-property-value",
+    title: "Mula Riverfront Development & Balewadi Waterfront Appreciation Outlook",
+    seoTitle: "Mula Riverfront Development & Balewadi Property Value",
+    subtitle: "How civic riverfront rejuvenation, blue-line engineering, and riparian microclimates drive enduring real estate premiums.",
+    category: "Investment",
+    author: "West Pune Real Estate Intelligence",
+    publishDate: "December 2026",
+    isoDate: "2026-12-12T09:00:00+05:30",
+    readTime: "7 min read",
+    heroImage: "/assets/images/properties/mantra-meridian-gallery-63028088.webp",
+    summary: "Exploring how Pune's Mula-Mutha Riverfront Development (RFD) initiative and natural riparian frontage elevate Balewadi waterfront estates like Mantra Meridian Riverside.",
+    keyTakeaways: [
+      "Permanent view protection: Riverfront setback zones prevent future high-rise obstruction in front of riparian towers",
+      "Civic RFD beautification introduces public cycling tracks, embankments, and green ecological corridors",
+      "Verified blue-line compliance: Elevated dual-podium construction sits strictly outside statutory floodlines",
+      "Global waterfront real estate commands a 15–28% resale premium over comparable inland developments"
+    ],
+    content: [
+      "Across global real estate capitals—from London's Thames to Singapore's Marina corridor—properties directly fronting a rejuvenated river command an irreplaceable scarcity premium. In West Pune, the Mula Riverfront corridor through Balewadi is undergoing a generational transformation that positions Mantra Meridian Riverside at the epicenter of waterfront appreciation.",
+      "One of the strongest structural advantages of owning a riverfront residence is permanent view security. In dense urban zones like Baner or Wakad, an open view today can be blocked within two years by an adjacent high-rise parcel. Because Mantra Meridian borders the natural Mula River channel with a dedicated 500-metre internal promenade, no future tower can ever obstruct its primary riparian sightlines.",
+      "Prospective buyers frequently ask about monsoon floodline compliance. Under PMC and PMRDA regulations, all residential towers at Mantra Meridian Riverside are strictly sited outside the demarcated blue-line flood boundary and elevated atop two structural podium tiers with engineered stormwater retention.",
+      "As Pune's Riverfront Development (RFD) infrastructure progresses alongside Balewadi's urban greening, waterfront estates combine daily thermal comfort—2°C to 3°C cooler evening breezes—with superior long-term capital preservation."
+    ],
+    relatedSlugs: ["why-balewadi-emerging-luxury-destination-pune", "architecture-of-light-riverside-living-meridian"],
+    faqs: [
+      {
+        question: "Are Mantra Meridian Riverside towers safely outside the Mula River blue-line?",
+        answer: "Yes. All residential buildings are strictly engineered outside the statutory Mula River blue-line setback under PMC/PMRDA norms and MahaRERA P52100045688."
+      }
+    ]
+  },
+  {
+    slug: "pune-metro-line-3-balewadi-stadium-station-real-estate-impact",
+    title: "Pune Metro Line 3 & Balewadi Stadium Station: 2026–2030 Property Impact",
+    seoTitle: "Pune Metro Line 3 Balewadi Station Property Impact 2026",
+    subtitle: "Quantifying transit-oriented appreciation along the Hinjewadi–Balewadi–Shivajinagar elevated metro corridor.",
+    category: "Investment",
+    author: "West Pune Real Estate Intelligence",
+    publishDate: "November 2026",
+    isoDate: "2026-11-28T09:00:00+05:30",
+    readTime: "6 min read",
+    heroImage: "/assets/images/properties/mantra-meridian-gallery-993460122.webp",
+    summary: "How the PMRDA Pune Metro Line 3 corridor connecting Hinjewadi IT Park to Shivajinagar via Balewadi Stadium Station boosts rental yields and capital velocity.",
+    keyTakeaways: [
+      "Balewadi Stadium Metro Station is just 4–5 minutes (1.5 km) from Mantra Meridian Riverside",
+      "Seamless 23-station elevated link between Hinjewadi Phase 3 IT Park and Central Pune (Shivajinagar)",
+      "Transit-oriented corridors typically witness 18–22% cumulative capital appreciation post-commissioning",
+      "Eliminates NH-48 / Wakad bottleneck risk for daily corporate commuters"
+    ],
+    content: [
+      "Mass rapid transit is the single most reliable catalyst for residential property appreciation in Indian tier-1 cities. For West Pune, PMRDA Pune Metro Line 3—running 23.3 km from Megapolis Circle in Hinjewadi Phase 3 through Balewadi and Baner to Shivajinagar Civil Court—is fundamentally reshaping commute economics.",
+      "Mantra Meridian Riverside sits in the sweet spot of this transit-oriented growth zone: close enough to Balewadi Stadium Metro Station (approx. 1.5 km / 4 minutes) for effortless daily boarding, yet insulated along the quiet Mula River bank away from highway traffic noise.",
+      "For corporate tenants working across Hinjewadi IT Park, Balewadi High Street tech campuses, and Shivajinagar's commercial district, metro connectivity translates directly into higher willingness to pay for quality housing. This sustains Balewadi's 4.0%–4.8% gross rental yields and lowers vacancy risk for investor-owners."
+    ],
+    relatedSlugs: ["hinjewadi-balewadi-connectivity-corridor", "pune-real-estate-market-outlook-2026-luxury-investment-guide"],
+    faqs: [
+      {
+        question: "Which is the nearest Pune Metro station to Mantra Meridian Riverside?",
+        answer: "Balewadi Stadium Metro Station on PMRDA Pune Metro Line 3 is the closest station, located approximately 1.5 km (4 to 5 minutes) from the project."
+      }
+    ]
+  },
+  {
+    slug: "balewadi-high-street-lifestyle-schools-hospitals-guide",
+    title: "Living Near Balewadi High Street: Schools, Healthcare & Dining Ecosystem",
+    seoTitle: "Balewadi High Street Guide: Schools, Hospitals & Lifestyle",
+    subtitle: "A 10-minute radial audit of international schools, multispecialty hospitals, and cosmopolitan retail around Mantra Meridian.",
+    category: "Lifestyle",
+    author: "Studio Meridian Design Notes",
+    publishDate: "November 2026",
+    isoDate: "2026-11-20T09:00:00+05:30",
+    readTime: "6 min read",
+    heroImage: "/assets/images/properties/mantra-meridian-gallery-683039693.webp",
+    summary: "Discover the established social infrastructure within a 3 to 10-minute radius of Mantra Meridian Riverside—from Balewadi High Street dining to GIIS, Orchid School, Jupiter, and Manipal Hospitals.",
+    keyTakeaways: [
+      "3 minutes (1.2 km) to Balewadi High Street fine dining, specialty cafes, and Grade-A commercial offices",
+      "4–8 minutes to GIIS Balewadi, MITCON International, Bharati Vidyapeeth, and The Orchid School",
+      "7–9 minutes to Jupiter Super Specialty Hospital, Surya Mother & Child, and Manipal Hospital Baner",
+      "Under 5 minutes to Shree Shiv Chhatrapati Sports Complex (Balewadi Stadium) athletic facilities"
+    ],
+    content: [
+      "Unlike emerging outer-ring townships where families must wait years for schools, clinics, and supermarkets to open, Balewadi already operates as a complete, mature urban neighborhood. Residents at Mantra Meridian Riverside step into an established ecosystem within a 3-to-10-minute radius.",
+      "Just 1.2 km away, Balewadi High Street serves as West Pune's premier social promenade—home to specialty coffee roasters, global cuisine restaurants, boutique fitness studios, and multinational Grade-A office hubs such as Cummins India.",
+      "For families with school-going children, top institutions sit minutes from the estate gates: Global Indian International School (GIIS Balewadi) is 4 minutes away, MITCON is 5 minutes, and The Orchid School in Baner is within an 8-minute drive. On the healthcare front, Jupiter Hospital, Surya Mother & Child Super Speciality, and Manipal Hospital Baner provide 24/7 tertiary care under 9 minutes away."
+    ],
+    relatedSlugs: ["why-balewadi-emerging-luxury-destination-pune", "balewadi-vs-baner-real-estate-comparison"]
+  },
+  {
+    slug: "mivan-aluminum-formwork-construction-mantra-meridian",
+    title: "Mivan Aluminum Formwork Engineering: Structural Longevity at Mantra Meridian",
+    seoTitle: "Mivan Construction Technology at Mantra Meridian Balewadi",
+    subtitle: "Why monolithic RCC casting outperforms conventional brick-and-mortar masonry in seismic safety, seepage resistance, and finish quality.",
+    category: "Architecture",
+    author: "Meridian Architectural Research Cell",
+    publishDate: "November 2026",
+    isoDate: "2026-11-10T09:00:00+05:30",
+    readTime: "6 min read",
+    heroImage: "/assets/images/properties/mantra-meridian-gallery-815277701.webp",
+    summary: "A technical breakdown of Mivan monolithic aluminum formwork construction at Mantra Meridian Riverside—delivering Zone III seismic resilience, zero wall-joint seepage, and mirror-smooth interior walls.",
+    keyTakeaways: [
+      "Monolithic RCC walls and slabs cast simultaneously eliminate brick-to-column hairline cracks",
+      "Engineered for Seismic Zone III compliance across 22 to 32-storey high-rise towers",
+      "Superior acoustic dampening between residences and waterproof exterior envelope for Pune monsoons",
+      "Precision laser-leveled tolerances accelerate construction cycles toward June 2028 handover"
+    ],
+    content: [
+      "In high-rise luxury developments rising 28 to 32 storeys, the structural construction methodology determines both occupant safety and long-term maintenance costs over 30+ years. Mantra Meridian Riverside employs precision Mivan aluminum formwork technology across its residential towers.",
+      "In traditional RCC column-and-beam construction filled with clay or AAC brick masonry, differential thermal expansion between concrete columns and brick walls often causes plaster cracks and monsoon water seepage at wall joints. Mivan technology eliminates masonry joints altogether by casting structural walls and floor slabs monolithically in a single continuous pour.",
+      "This box-type monolithic structural system delivers markedly higher lateral stiffness under Seismic Zone III loads, superior soundproofing between neighboring apartments, and razor-sharp right-angled wall corners that elevate interior millwork and false-ceiling finishes."
+    ],
+    relatedSlugs: ["mantra-meridian-riverside-balewadi-complete-buyer-guide-2026", "architecture-of-light-riverside-living-meridian"]
+  },
+  {
+    slug: "nri-investment-guide-balewadi-pune-fema-home-loans",
+    title: "Global NRI Investment Guide: Buying Luxury Property in Balewadi Under FEMA",
+    seoTitle: "NRI Property Investment Guide Balewadi Pune (FEMA & Loans)",
+    subtitle: "A step-by-step roadmap for UAE, US, UK, and Singapore NRIs covering NRE/NRO accounts, Power of Attorney, and rental yields.",
+    category: "Buyer Guides",
+    author: "Meridian Global NRI Advisory",
+    publishDate: "October 2026",
+    isoDate: "2026-10-25T09:00:00+05:30",
+    readTime: "7 min read",
+    heroImage: "/assets/images/properties/mantra-meridian-gallery-221460870.webp",
+    summary: "Complete FEMA compliance, NRE/NRO remittance, digital Power of Attorney, and tax repatriation guide for NRIs investing in Mantra Meridian Riverside, Balewadi.",
+    keyTakeaways: [
+      "100% FEMA compliant residential acquisition via NRE, NRO, or FCNR banking channels",
+      "Dedicated UAE Representative Office in Business Bay, Dubai + remote 4K video walkthroughs",
+      "NRI home loans up to 75–80% LTV available from SBI, HDFC, ICICI, and Axis Bank",
+      "Strong corporate tenant pool from Hinjewadi & Balewadi High Street supports steady INR rental income"
+    ],
+    content: [
+      "West Pune's Balewadi–Baner–Hinjewadi corridor remains one of India's top destinations for Non-Resident Indian (NRI) real estate capital, driven by transparent MahaRERA governance and resilient corporate leasing demand. Mantra Meridian Riverside maintains a dedicated Global NRI Desk—including a UAE representative office in Business Bay, Dubai—to make cross-border acquisition seamless.",
+      "Under the Foreign Exchange Management Act (FEMA), NRIs and Overseas Citizens of India (OCIs) can purchase residential apartments in India without prior RBI permission, provided consideration is remitted through normal banking channels via NRE, NRO, or FCNR accounts.",
+      "NRIs do not need to travel to Pune to complete unit reservation or Agreement for Sale registration. Through an Indian Embassy/Consulate-attested Special Power of Attorney (PoA) or adjudicated e-PoA, trusted family members or legal representatives can execute registration smoothly while the buyer tracks every construction milestone digitally."
+    ],
+    relatedSlugs: ["mantra-meridian-riverside-balewadi-complete-buyer-guide-2026", "pune-real-estate-market-outlook-2026-luxury-investment-guide"]
   }
 ];
 

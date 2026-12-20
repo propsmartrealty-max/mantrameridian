@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Navigation/Breadcrumbs.astro';
+import ReraVerificationCard from '../../components/Trust/ReraVerificationCard.astro';
+import { faqsData } from '../../data/faqs';
+
+export const prerender = true;
+
+const categories = [
+  { id: 'all', label: 'All Questions' },
+  { id: 'overview', label: 'Overview & Mivan' },
+  { id: 'rera', label: 'MahaRERA & Legal' },
+  { id: 'configurations', label: '2, 3, 4 BHK & Duplex' },
+  { id: 'pricing', label: 'Pricing, CLP & NRI' },
+  { id: 'location', label: 'Location & Metro' },
+  { id: 'amenities', label: 'Amenities & EV' }
+];
+
+const faqPageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": "https://mantrameridianriverside.com/mantra-meridian-riverside/faq/#faqpage",
+      "name": "Mantra Meridian Riverside Balewadi — Complete FAQ Knowledge Base",
+      "mainEntity": faqsData.map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.answer
+        }
+      }))
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="Mantra Meridian Balewadi FAQs [24+ Verified Answers]"
+  description="Complete FAQ knowledge base for Mantra Meridian Riverside Balewadi: MahaRERA P52100045688, Mivan construction, 2-4 BHK carpet areas, CLP payment schedule, Metro Line 3 & NRI loans."
+  keywords="Mantra Meridian Balewadi FAQ, Mantra Meridian RERA P52100045688, Mantra Meridian possession date, Mantra Meridian price FAQ, Mantra Riverside Balewadi questions"
+  customSchema={faqPageSchema}
+>
+  <main class="pt-32 pb-24 px-6 md:px-12 max-w-6xl mx-auto space-y-12">
+    <Breadcrumbs items={[
+      { name: "Mantra Meridian Riverside", url: "/mantra-meridian-riverside/" },
+      { name: "FAQ Knowledge Base" }
+    ]} />
+
+    <header class="max-w-4xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-champagne/10 border border-champagne/30 text-champagne text-xs font-mono tracking-widest uppercase">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>VERIFIED KNOWLEDGE BASE • 24 AUTHORITATIVE ANSWERS</span>
+      </div>
+      <h1 class="font-display text-4xl sm:text-6xl text-architectural-white font-normal leading-tight">
+        Mantra Meridian<br />
+        <span class="text-champagne font-light italic font-serif">Master FAQ &amp; Due Diligence.</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-concrete leading-relaxed max-w-2xl">
+        Direct, factual answers verified against MahaRERA (<strong class="text-champagne font-mono">P52100045688</strong>), sanctioned architectural blueprints, and PMC/PMRDA riverfront norms.
+      </p>
+    </header>
+
+    {/* Category Filter & Search Input */}
+    <section aria-label="Filter Questions" class="space-y-4">
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="FAQ Categories">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-faq-filter={cat.id}
+            class={`faq-filter-btn px-3.5 py-2 text-xs font-mono uppercase tracking-wider border transition-colors cursor-pointer ${
+              idx === 0
+                ? 'bg-champagne text-obsidian border-champagne font-semibold'
+                : 'bg-obsidian-card text-concrete border-white/10 hover:border-champagne/40'
+            }`}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="max-w-md">
+        <input
+          id="faq-live-search"
+          type="search"
+          list="faq-topic-suggestions"
+          placeholder="Search questions (e.g., Mivan, floodline, Metro, CLP, NRI)..."
+          class="w-full bg-obsidian-card border border-white/15 px-4 py-2.5 text-xs sm:text-sm text-architectural-white placeholder-concrete/50 focus:outline-none focus:border-champagne"
+        />
+        <datalist id="faq-topic-suggestions">
+          <option value="MahaRERA" />
+          <option value="Mivan" />
+          <option value="Metro Line 3" />
+          <option value="Sky Duplex" />
+          <option value="CLP Payment" />
+          <option value="Stamp Duty" />
+          <option value="NRI" />
+          <option value="Floodline" />
+        </datalist>
+      </div>
+    </section>
+
+    {/* Native HTML5 Accordion List */}
+    <section aria-label="Questions and Answers" class="space-y-3" id="master-faq-list">
+      {faqsData.map((faq, index) => (
+        <details
+          class="faq-item-entry group p-5 sm:p-6 bg-obsidian-card border border-white/10 open:border-champagne/50 transition-all"
+          data-category={faq.category}
+          data-text={`${faq.question} ${faq.answer}`.toLowerCase()}
+          open={index < 3}
+        >
+          <summary class="cursor-pointer list-none flex items-start justify-between gap-4 font-serif text-lg sm:text-xl text-architectural-white">
+            <span class="flex items-baseline gap-3">
+              <span class="text-xs font-mono text-champagne">0{index + 1}.</span>
+              <span>{faq.question}</span>
+            </span>
+            <span class="text-champagne font-mono text-base shrink-0 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <div class="pt-4 mt-4 border-t border-white/5 text-xs sm:text-sm text-concrete/90 leading-relaxed space-y-2">
+            <p>{faq.answer}</p>
+            <div class="text-[10px] font-mono uppercase tracking-wider text-champagne/70">
+              Category: {faq.category} • Verified Source: MahaRERA P52100045688
+            </div>
+          </div>
+        </details>
+      ))}
+    </section>
+
+    <ReraVerificationCard />
+  </main>
+
+  <script is:inline>
+    (function () {
+      const buttons = document.querySelectorAll('.faq-filter-btn');
+      const items = document.querySelectorAll('.faq-item-entry');
+      const search = document.getElementById('faq-live-search');
+      let activeCategory = 'all';
+
+      function applyFilters() {
+        const q = (search && search.value ? search.value : '').toLowerCase().trim();
+        items.forEach((item) => {
+          const cat = item.getAttribute('data-category');
+          const txt = item.getAttribute('data-text') || '';
+          const matchCat = activeCategory === 'all' || cat === activeCategory;
+          const matchQuery = !q || txt.includes(q);
+          item.style.display = matchCat && matchQuery ? 'block' : 'none';
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-faq-filter') || 'all';
+          buttons.forEach((b) => {
+            b.classList.remove('bg-champagne', 'text-obsidian', 'border-champagne', 'font-semibold');
+            b.classList.add('bg-obsidian-card', 'text-concrete', 'border-white/10');
+          });
+          btn.classList.add('bg-champagne', 'text-obsidian', 'border-champagne', 'font-semibold');
+          btn.classList.remove('bg-obsidian-card', 'text-concrete', 'border-white/10');
+          applyFilters();
+        });
+      });
+
+      if (search) {
+        search.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Navigation/Breadcrumbs.astro';
+import ReraVerificationCard from '../../components/Trust/ReraVerificationCard.astro';
+
+export const prerender = true;
+
+const engineeringSpecs = [
+  { system: "Structural Framing", spec: "Monolithic Mivan Aluminum Formwork (RCC Shear Wall)", standard: "IS 456 & Seismic Zone III Compliant" },
+  { system: "Window & Acoustic Glazing", spec: "Double-Glazed UPVC / Anodized Aluminum Low-E Curtain Glass", standard: "Up to 32 dB Acoustic Attenuation" },
+  { system: "Riverfront Setback", spec: "Elevated Dual-Podium Architecture Outside Mula Blue-Line", standard: "PMC / PMRDA Floodline Sanctioned" },
+  { system: "Vertical Mobility", spec: "High-Speed Destination-Controlled Elevators + Service Lift", standard: "2.5 m/s Passenger + Stretcher Lift" },
+  { system: "Sustainability & Water", spec: "Rainwater Harvesting Pits + Zero-Discharge STP + Solar Hot Water", standard: "IGBC Green Residential Norms" },
+  { system: "EV & Parking Infra", spec: "Covered Multi-Level Podium Parking with EV Charging Bays", standard: "100% Vehicle-Free Podium Landscape" }
+];
+
+const landAllocation = [
+  { zone: "Landscaped Botanical Greens & Open Realm", share: 75, display: "75%+", note: "6+ Acres of vehicle-free gardens, lawns & courts" },
+  { zone: "Mula Riverfront Promenade & Deck", share: 100, display: "500 Metres", note: "Dedicated private riparian walking & cycling boardwalk" },
+  { zone: "The Grand Pavilion Clubhouse", share: 85, display: "20,000 sq.ft.", note: "Wellness spa, Dolby 4K theatre, co-working & pool deck" },
+  { zone: "Residential Tower Footprints", share: 25, display: "< 25%", note: "Low-density vertical towers (22–32 Storeys)" }
+];
+
+const artifactsSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://mantrameridianriverside.com/mantra-meridian-riverside/artifacts/#dossier",
+      "headline": "Mantra Meridian Riverside Architectural & Engineering Artifacts",
+      "description": "Technical architectural artifacts, Mivan structural specifications, 8-acre land-use distribution, and MahaRERA P52100045688 engineering dossier.",
+      "datePublished": "2026-12-20T09:00:00+05:30",
+      "author": { "@type": "Organization", "name": "Meridian Architectural Research Cell" }
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="Mantra Meridian Artifacts [Mivan & 8-Acre Specs] Balewadi"
+  description="Technical architectural artifacts and engineering dossier for Mantra Meridian Riverside Balewadi: Mivan formwork specs, acoustic glazing, 75%+ open green allocation & RERA docs."
+  keywords="Mantra Meridian Mivan construction, Mantra Meridian architectural specifications, Mantra Meridian Balewadi masterplan specs, Mantra Meridian artifacts"
+  customSchema={artifactsSchema}
+>
+  <main class="pt-32 pb-24 px-6 md:px-12 max-w-6xl mx-auto space-y-14">
+    <Breadcrumbs items={[
+      { name: "Mantra Meridian Riverside", url: "/mantra-meridian-riverside/" },
+      { name: "Architectural Artifacts" }
+    ]} />
+
+    <header class="max-w-4xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-champagne/10 border border-champagne/30 text-champagne text-xs font-mono tracking-widest uppercase">
+        <span class="w-2 h-2 rounded-full bg-champagne"></span>
+        <span>ARCHITECTURAL DOSSIER &amp; ENGINEERING ARTIFACTS</span>
+      </div>
+      <h1 class="font-display text-4xl sm:text-6xl text-architectural-white font-normal leading-tight">
+        Engineering<br />
+        <span class="text-champagne font-light italic font-serif">Artifacts &amp; Specifications.</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-concrete leading-relaxed max-w-2xl">
+        Verified technical specifications, land-use allocation meters, and structural benchmarks governing the 8-acre Mantra Meridian Riverside estate in Balewadi, Pune.
+      </p>
+    </header>
+
+    {/* HTML5 Figure + Figcaption */}
+    <figure class="border border-white/10 bg-obsidian-card overflow-hidden">
+      <img
+        src="/assets/images/properties/mantra-meridian-gallery-533930309.webp"
+        alt="Mantra Meridian Riverside Balewadi 8-acre architectural elevation and Mula riverfront deck"
+        class="w-full aspect-[21/9] object-cover"
+      />
+      <figcaption class="p-4 text-xs font-mono text-concrete/80 border-t border-white/10 flex flex-wrap justify-between gap-2">
+        <span>FIG 01. Biophilic Riverside Elevation — 2 Podiums + 22 to 32 Storeys (MahaRERA P52100045688)</span>
+        <span class="text-champagne">18.5848° N, 73.7751° E</span>
+      </figcaption>
+    </figure>
+
+    {/* HTML5 Meter Land Allocation Matrix */}
+    <section aria-label="8-Acre Land Allocation Metrics" class="space-y-6">
+      <div class="border-b border-white/10 pb-3">
+        <span class="label-architectural text-xs text-champagne">SPATIAL ALLOCATION</span>
+        <h2 class="font-serif text-2xl sm:text-3xl text-architectural-white mt-1">8-Acre Masterplan Land-Use Breakdown</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {landAllocation.map((item) => (
+          <div class="p-5 bg-obsidian-card border border-white/10 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-medium text-architectural-white">{item.zone}</span>
+              <data value={item.share} class="text-xs font-mono text-champagne font-semibold">{item.display}</data>
+            </div>
+            <meter min="0" max="100" value={item.share} class="w-full h-2 accent-champagne"></meter>
+            <p class="text-xs text-concrete/75">{item.note}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {/* Semantic Engineering Specification Table */}
+    <section aria-label="Engineering Specification Matrix" class="space-y-6">
+      <div class="border-b border-white/10 pb-3">
+        <span class="label-architectural text-xs text-champagne">TECHNICAL MATRIX</span>
+        <h2 class="font-serif text-2xl sm:text-3xl text-architectural-white mt-1">Structural &amp; MEP Engineering Standards</h2>
+      </div>
+      <div class="overflow-x-auto border border-white/10 bg-obsidian-card">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse" aria-label="Mantra Meridian Engineering Specifications">
+          <thead>
+            <tr class="border-b border-white/10 bg-obsidian-surface text-champagne font-mono uppercase text-[11px]">
+              <th scope="col" class="py-3.5 px-4">Engineering System</th>
+              <th scope="col" class="py-3.5 px-4">Material &amp; Design Specification</th>
+              <th scope="col" class="py-3.5 px-4">Compliance Benchmark</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            {engineeringSpecs.map((row) => (
+              <tr>
+                <th scope="row" class="py-3.5 px-4 font-medium text-architectural-white">{row.system}</th>
+                <td class="py-3.5 px-4 text-concrete/90">{row.spec}</td>
+                <td class="py-3.5 px-4 font-mono text-xs text-champagne">{row.standard}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {/* Downloadable Artifacts Links */}
+    <section aria-label="Official Project Artifacts" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <a href="/mantra-meridian-riverside/documents/" class="p-5 bg-obsidian-card border border-champagne/30 hover:border-champagne transition-colors space-y-1.5">
+        <span class="text-[10px] font-mono uppercase text-champagne">ARTIFACT 01 • PDF</span>
+        <div class="font-serif text-lg text-architectural-white">Official Master Brochure</div>
+        <p class="text-xs text-concrete/75">Tower elevations, club amenities &amp; river promenade dossier →</p>
+      </a>
+      <a href="/mantra-meridian-riverside/floor-plans/" class="p-5 bg-obsidian-card border border-white/10 hover:border-champagne/50 transition-colors space-y-1.5">
+        <span class="text-[10px] font-mono uppercase text-champagne">ARTIFACT 02 • BLUEPRINTS</span>
+        <div class="font-serif text-lg text-architectural-white">Sanctioned Unit Floor Plans</div>
+        <p class="text-xs text-concrete/75">Zoomable 2, 3, 3 Duplex &amp; 4 BHK architectural layouts →</p>
+      </a>
+      <a href="/mantra-meridian-riverside/payment-plan/" class="p-5 bg-obsidian-card border border-white/10 hover:border-champagne/50 transition-colors space-y-1.5">
+        <span class="text-[10px] font-mono uppercase text-champagne">ARTIFACT 03 • FINANCIAL</span>
+        <div class="font-serif text-lg text-architectural-white">CLP Payment &amp; Stamp Duty</div>
+        <p class="text-xs text-concrete/75">Milestone slab schedule &amp; statutory tax calculator →</p>
+      </a>
+    </section>
+
+    <ReraVerificationCard />
+  </main>
+</BaseLayout>

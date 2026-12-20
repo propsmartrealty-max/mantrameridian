@@ -149,6 +149,60 @@ export const faqsData: FAQItem[] = [
     category: "overview",
     question: "Where can I watch sample flat walkthroughs and PunePropertyVlog project tours?",
     answer: "Comprehensive 4K drone cinematography, sample flat interior tours (2 BHK, 3 BHK, and Sky Duplex), and site progress updates curated by PunePropertyVlog and the architectural team are accessible in the Visual Archive section of this website and via our private presentation digital kit."
+  },
+  {
+    id: "mivan-construction-technology",
+    category: "overview",
+    question: "What construction technology is used in Mantra Meridian Riverside?",
+    answer: "Mantra Meridian Riverside is engineered using monolithic Mivan aluminum formwork technology. This ensures seismic Zone III structural resilience, uniform concrete finishes, superior thermal and acoustic insulation, leak-proof wet-area joints, and faster floor-cycle execution for timely June 2028 delivery."
+  },
+  {
+    id: "mula-river-floodline-safety",
+    category: "rera",
+    question: "Is Mantra Meridian Riverside compliant with Mula River blue-line and floodline norms?",
+    answer: "Yes. The 8-acre masterplan of Mantra Meridian Riverside is strictly planned outside the demarcated Mula River blue-line flood zone as verified under PMC/PMRDA development control rules and MahaRERA P52100045688. All residential towers sit on elevated dual-podium levels with engineered stormwater drainage."
+  },
+  {
+    id: "clp-payment-schedule-structure",
+    category: "pricing",
+    question: "What is the Construction-Linked Payment (CLP) schedule at Mantra Meridian?",
+    answer: "Payments follow a transparent MahaRERA-regulated Construction-Linked Plan (CLP): ~10% on booking and Agreement for Sale registration, followed by progressive tranches tied to plinth completion, slab-by-slab RCC milestones (Floors 1 to 28+), brickwork/plastering, and final 5% upon Occupancy Certificate (OC) & handover."
+  },
+  {
+    id: "stamp-duty-registration-gst-pune",
+    category: "pricing",
+    question: "What are the applicable Stamp Duty, Registration, and GST charges in Pune?",
+    answer: "Under Maharashtra statutory norms in Pune, Stamp Duty is 7% (6% for eligible female co-owners), Registration is capped at ₹30,000, and GST on under-construction residential properties is 5% (without Input Tax Credit). Our interactive Cost Sheet Estimator computes these exact statutory charges per unit."
+  },
+  {
+    id: "ev-charging-covered-parking",
+    category: "amenities",
+    question: "Does Mantra Meridian provide EV charging points and covered podium parking?",
+    answer: "Yes. Every residence includes dedicated covered podium/basement parking slots with EV charging-ready electrical infrastructure, automatic number-plate recognition (ANPR) boom barriers, and 100% vehicle-free landscaped ground podiums."
+  },
+  {
+    id: "pune-metro-line-3-distance",
+    category: "location",
+    question: "How close is Mantra Meridian to the upcoming Pune Metro Line 3 station?",
+    answer: "The elevated Balewadi Stadium Metro Station on PMRDA Pune Metro Line 3 (Hinjewadi Phase 3 to Shivajinagar Civil Court) is approximately 1.5 km (4 to 5 minutes) from Mantra Meridian Riverside, enabling rapid car-free transit across Pune's IT and CBD corridors."
+  },
+  {
+    id: "rental-yield-and-appreciation-balewadi",
+    category: "pricing",
+    question: "What rental yield and capital appreciation can investors expect in Balewadi?",
+    answer: "Grade-A gated residences in Balewadi consistently command 4.0% to 4.8% gross annual rental yields driven by senior executives at Hinjewadi, Baner CBD, and Balewadi High Street. With Metro Line 3 and the Mula Riverfront Development underway, Balewadi has recorded 11–14% annualized capital appreciation."
+  },
+  {
+    id: "pet-friendly-senior-citizen-features",
+    category: "amenities",
+    question: "Is Mantra Meridian Riverside pet-friendly and senior-citizen accessible?",
+    answer: "Yes. Over 75% of the 8-acre estate is vehicle-free open green landscape featuring a dedicated Pet Park, step-free wheelchair-accessible ramps across all podiums, a tranquil Senior Citizens' Pavilion, and a 500-metre level riverside promenade."
+  },
+  {
+    id: "power-backup-water-security",
+    category: "amenities",
+    question: "What security, power backup, and water sustainability systems are installed?",
+    answer: "The estate features 5-tier biometric and CCTV perimeter security, video door phones in every residence, 100% DG power backup for common areas and elevators (plus residential inverter/DG points), rainwater harvesting, and an on-site Sewage Treatment Plant (STP) for landscape irrigation."
   }
 ];
 
