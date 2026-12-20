@@ -80,7 +80,7 @@ export default function LocationIntelligence() {
           <div className="lg:col-span-7 p-6 md:p-8 bg-[#F5F0EB] relative flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-white/10">
             
             {/* Compass / Watermark */}
-            <div className="absolute top-6 left-6 text-[10px] text-concrete/50 font-mono tracking-widest uppercase">
+            <div className="absolute top-6 left-6 text-[10px] text-concrete font-mono tracking-widest uppercase">
               WEST PUNE METROPOLITAN RADAR (BALEWADI • BANER • HINJEWADI)
             </div>
 
@@ -192,7 +192,7 @@ export default function LocationIntelligence() {
               </svg>
             </div>
 
-            <div className="text-[11px] text-concrete/50 font-mono tracking-widest text-center mt-2">
+            <div className="text-[11px] text-concrete font-mono tracking-widest text-center mt-2">
               CLICK ANY NODE TO REVEAL TRANSIT VECTORS &amp; DRIVE TIMES
             </div>
           </div>
@@ -212,14 +212,14 @@ export default function LocationIntelligence() {
                 <div className="flex items-center gap-3">
                   <Clock className="w-5 h-5 text-champagne shrink-0" />
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-concrete/70 block">Estimated Commute</span>
+                    <span className="text-[10px] uppercase tracking-wider text-concrete block">Estimated Commute</span>
                     <span className="text-base font-semibold text-architectural-white">{selectedDestination.driveTimeMins}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <Navigation className="w-5 h-5 text-champagne shrink-0" />
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-concrete/70 block">Radial Distance</span>
+                    <span className="text-[10px] uppercase tracking-wider text-concrete block">Radial Distance</span>
                     <span className="text-base font-semibold text-architectural-white">{selectedDestination.distanceKm}</span>
                   </div>
                 </div>
@@ -229,7 +229,7 @@ export default function LocationIntelligence() {
 
               {/* Quick Destination Switcher */}
               <div>
-                <span className="text-[10px] uppercase tracking-widest text-concrete/70 block font-mono mb-2">Destinations In This Category</span>
+                <span className="text-[10px] uppercase tracking-widest text-concrete block font-mono mb-2">Destinations In This Category</span>
                 <div className="space-y-1.5 max-h-44 overflow-y-auto pr-1">
                   {filteredDestinations.map((dest) => (
                     <button
@@ -249,7 +249,7 @@ export default function LocationIntelligence() {
               </div>
 
               {/* Verification watermark */}
-              <div className="flex items-center gap-2 text-[10px] text-concrete/60 font-mono">
+              <div className="flex items-center gap-2 text-[10px] text-concrete font-mono">
                 <ShieldCheck className="w-3.5 h-3.5 text-champagne shrink-0" />
                 <span>Source: {selectedDestination.verifiedSource} ({selectedDestination.lastUpdated})</span>
               </div>
