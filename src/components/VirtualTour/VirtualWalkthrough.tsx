@@ -24,7 +24,7 @@ const tours: TourTab[] = [
     badge: 'CINEMATIC 4K MONOGRAPH',
     description: 'Architectural aerials and masterplan walkthrough exploring the 8-acre sanctuary, riverside podiums, and the Mula river corridor.',
     type: 'youtube',
-    src: 'https://www.youtube.com/embed/6hsoYHelVXg?si=HBbZ9of8vVROszQx&rel=0'
+    src: 'https://www.youtube-nocookie.com/embed/6hsoYHelVXg?si=HBbZ9of8vVROszQx&rel=0'
   },
   {
     id: 'duplex-tour',
@@ -32,12 +32,13 @@ const tours: TourTab[] = [
     badge: 'SIGNATURE SKY DUPLEX',
     description: 'Exclusive walk-through of the two-tier 3 BHK Sky Duplex showcasing the 20-foot double-height salon void and riverfront balcony.',
     type: 'youtube',
-    src: 'https://www.youtube.com/embed/6VhVRl7ycds?si=PpcHSihidvFD07g7&rel=0'
+    src: 'https://www.youtube-nocookie.com/embed/6VhVRl7ycds?si=PpcHSihidvFD07g7&rel=0'
   }
 ];
 
 export default function VirtualWalkthrough() {
   const [activeTab, setActiveTab] = useState(tours[0].id);
+  const [isActivated, setIsActivated] = useState(false);
   const currentTour = tours.find((t) => t.id === activeTab) || tours[0];
 
   return (
@@ -49,7 +50,10 @@ export default function VirtualWalkthrough() {
           return (
             <button
               key={tour.id}
-              onClick={() => setActiveTab(tour.id)}
+              onClick={() => {
+                setActiveTab(tour.id);
+                setIsActivated(true);
+              }}
               className={`px-4 sm:px-5 py-2 text-xs tracking-wider transition-all duration-300 font-mono relative flex items-center gap-2 rounded ${
                 isActive
                   ? 'text-champagne font-semibold border border-champagne bg-champagne/15 shadow-[0_0_15px_rgba(223,183,90,0.3)] scale-[1.02]'
@@ -63,16 +67,43 @@ export default function VirtualWalkthrough() {
         })}
       </div>
 
-      {/* Media Player Container */}
+      {/* Media Player Container (Click-to-load facade prevents third-party cookies on initial load) */}
       <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] min-h-[380px] sm:min-h-[500px] bg-black">
-        <iframe
-          key={currentTour.src}
-          src={currentTour.src}
-          title={currentTour.title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; xr-spatial-tracking"
-          allowFullScreen
-          className="w-full h-full border-0"
-        />
+        {isActivated ? (
+          <iframe
+            key={currentTour.src}
+            src={currentTour.src}
+            title={currentTour.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; xr-spatial-tracking"
+            allowFullScreen
+            loading="lazy"
+            className="w-full h-full border-0"
+          />
+        ) : (
+          <div className="relative w-full h-full flex flex-col items-center justify-center p-6 text-center bg-neutral-950">
+            <img
+              src="/assets/mantra-meridian-hero.webp"
+              alt={`${currentTour.title} preview`}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover opacity-40"
+            />
+            <div className="relative z-10 max-w-lg space-y-4">
+              <span className="inline-block px-3 py-1 border border-white/30 bg-black/70 text-[10px] font-mono tracking-widest text-white uppercase">
+                {currentTour.badge}
+              </span>
+              <h3 className="font-serif text-2xl sm:text-3xl text-white">
+                {currentTour.title}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsActivated(true)}
+                className="px-6 py-3 bg-white text-black text-xs font-mono uppercase tracking-widest font-semibold hover:bg-neutral-200 transition-colors"
+              >
+                Launch Interactive 3D Tour →
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Information Strip */}

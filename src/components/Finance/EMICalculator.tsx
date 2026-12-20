@@ -114,12 +114,14 @@ export default function EMICalculator() {
           {/* Slider 1: Property Value */}
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <label className="text-concrete font-mono uppercase tracking-wider">Property Value</label>
+              <label htmlFor="emi-property-value" className="text-concrete font-mono uppercase tracking-wider">Property Value</label>
               <span className="text-champagne font-mono font-semibold text-sm">
                 {formatCurrency(propertyPrice)}
               </span>
             </div>
             <input
+              id="emi-property-value"
+              aria-label="Property Value"
               type="range"
               min={12000000}
               max={35000000}
@@ -138,12 +140,14 @@ export default function EMICalculator() {
           {/* Slider 2: Down Payment */}
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <label className="text-concrete font-mono uppercase tracking-wider">Down Payment ({downPaymentPct}%)</label>
+              <label htmlFor="emi-down-payment" className="text-concrete font-mono uppercase tracking-wider">Down Payment ({downPaymentPct}%)</label>
               <span className="text-architectural-white font-mono font-medium">
                 {formatCurrency(calculations.downPayment)}
               </span>
             </div>
             <input
+              id="emi-down-payment"
+              aria-label="Down Payment Percentage"
               type="range"
               min={10}
               max={50}
@@ -163,10 +167,12 @@ export default function EMICalculator() {
             {/* Slider 3: Loan Tenure */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <label className="text-concrete font-mono uppercase tracking-wider">Loan Tenure</label>
+                <label htmlFor="emi-loan-tenure" className="text-concrete font-mono uppercase tracking-wider">Loan Tenure</label>
                 <span className="text-architectural-white font-mono font-medium">{tenureYears} Years</span>
               </div>
               <input
+                id="emi-loan-tenure"
+                aria-label="Loan Tenure in Years"
                 type="range"
                 min={5}
                 max={30}
@@ -185,10 +191,12 @@ export default function EMICalculator() {
             {/* Slider 4: Interest Rate */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <label className="text-concrete font-mono uppercase tracking-wider">Interest Rate</label>
+                <label htmlFor="emi-interest-rate" className="text-concrete font-mono uppercase tracking-wider">Interest Rate</label>
                 <span className="text-champagne font-mono font-semibold">{interestRate.toFixed(1)}% p.a.</span>
               </div>
               <input
+                id="emi-interest-rate"
+                aria-label="Annual Interest Rate Percentage"
                 type="range"
                 min={7.5}
                 max={11.0}

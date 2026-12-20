@@ -1,42 +1,35 @@
 {
-  "version": "1.0",
-  "name": "Mantra Meridian Riverside",
-  "url": "https://mantrameridianriverside.com/",
+  "specVersion": "0.91",
   "entries": [
     {
-      "id": "api-catalog",
+      "identifier": "urn:mantrameridianriverside:api-catalog",
+      "displayName": "Mantra Meridian Riverside API Catalog",
       "type": "api-catalog",
       "url": "https://mantrameridianriverside.com/.well-known/api-catalog"
     },
     {
-      "id": "openapi",
-      "type": "service-desc",
+      "identifier": "urn:mantrameridianriverside:openapi",
+      "displayName": "Mantra Meridian Riverside OpenAPI 3.1 Specification",
+      "type": "openapi",
       "url": "https://mantrameridianriverside.com/api/openapi.json"
     },
     {
-      "id": "mcp-server",
+      "identifier": "urn:mantrameridianriverside:mcp-server",
+      "displayName": "Mantra Meridian Riverside MCP Server",
       "type": "mcp",
       "url": "https://mantrameridianriverside.com/.well-known/mcp/server-card.json"
     },
     {
-      "id": "a2a-agent",
+      "identifier": "urn:mantrameridianriverside:a2a-agent",
+      "displayName": "Mantra Meridian Riverside A2A Agent",
       "type": "a2a",
       "url": "https://mantrameridianriverside.com/.well-known/agent-card.json"
     },
     {
-      "id": "llms-full",
+      "identifier": "urn:mantrameridianriverside:llms-full",
+      "displayName": "Mantra Meridian Riverside LLM Knowledge Monograph",
       "type": "llms-txt",
       "url": "https://mantrameridianriverside.com/llms-full.txt"
     }
-  ],
-  "capabilities": {
-    "markdownNegotiation": true,
-    "apiCatalog": "https://mantrameridianriverside.com/.well-known/api-catalog",
-    "openApi": "https://mantrameridianriverside.com/api/openapi.json",
-    "oauthDiscovery": "https://mantrameridianriverside.com/.well-known/openid-configuration",
-    "mcpServerCard": "https://mantrameridianriverside.com/.well-known/mcp/server-card.json",
-    "a2aAgentCard": "https://mantrameridianriverside.com/.well-known/agent-card.json",
-    "llmsTxt": "https://mantrameridianriverside.com/llms.txt",
-    "llmsFullTxt": "https://mantrameridianriverside.com/llms-full.txt"
-  }
+  ]
 }
