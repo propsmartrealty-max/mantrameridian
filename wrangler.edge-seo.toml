@@ -3,7 +3,7 @@
 
 name = "mantra-meridian-edge-seo"
 main = "./workers/seo-edge-worker.ts"
-compatibility_date = "2025-02-01"
+compatibility_date = "2026-09-01"
 compatibility_flags = ["nodejs_compat"]
 
 routes = [
