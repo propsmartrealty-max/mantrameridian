@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "skills": [
+    {
+      "name": "property-intelligence",
+      "description": "Retrieve verified specifications, pricing, floor plans, and MahaRERA P52100045688 data for Mantra Meridian Riverside Balewadi.",
+      "url": "https://mantrameridianriverside.com/llms-full.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "markdown-content-negotiation",
+      "description": "Fetch any canonical page on mantrameridianriverside.com with Accept: text/markdown for clean agent-ready Markdown.",
+      "url": "https://mantrameridianriverside.com/",
+      "type": "text/markdown"
+    },
+    {
+      "name": "live-property-status",
+      "description": "Query live unit availability and pricing tiers via JSON API.",
+      "url": "https://mantrameridianriverside.com/api/property-status",
+      "type": "application/json"
+    }
+  ]
+}

@@ -207,6 +207,7 @@ export function htmlToCleanMarkdown(html: string, canonicalUrl?: string): string
     `title: "${title.replace(/"/g, '\\"')}"`,
     ...(description ? [`description: "${description.replace(/"/g, '\\"')}"`] : []),
     ...(canonicalUrl ? [`source: ${canonicalUrl}`] : []),
+    'search_endpoint: https://mantrameridianriverside.com/mantra-meridian-riverside/residences/?q={search_term_string}',
     'maharera: P52100045688',
     '---',
     ''

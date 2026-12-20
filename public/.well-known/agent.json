@@ -1,0 +1,29 @@
+{
+  "name": "Mantra Meridian Riverside Concierge Agent",
+  "description": "Official A2A-discoverable real estate advisory agent for Mantra Meridian Riverside, Balewadi, Pune (MahaRERA P52100045688).",
+  "url": "https://mantrameridianriverside.com/",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Mantra Meridian Riverside",
+    "url": "https://mantrameridianriverside.com/"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain", "application/json", "text/markdown"],
+  "defaultOutputModes": ["text/markdown", "application/json", "text/html"],
+  "skills": [
+    {
+      "id": "property-specifications",
+      "name": "Property Specifications & Pricing",
+      "description": "Provides verified MahaRERA P52100045688 carpet areas, indicative prices (from ₹1.29 Cr*), Mivan engineering specs, and June 2028 handover details."
+    },
+    {
+      "id": "site-visit-scheduling",
+      "name": "Private Presentation & Site Tour",
+      "description": "Schedules VIP site tours and brochure/cost-sheet delivery via /api/enquiry."
+    }
+  ]
+}

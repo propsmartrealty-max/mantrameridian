@@ -1,0 +1,45 @@
+{
+  "serverInfo": {
+    "name": "mantra-meridian-riverside-mcp",
+    "version": "1.0.0",
+    "title": "Mantra Meridian Riverside Balewadi Property Intelligence",
+    "description": "Official Model Context Protocol (MCP) server card for Mantra Meridian Riverside (MahaRERA P52100045688), Balewadi, Pune."
+  },
+  "protocolVersion": "2025-03-26",
+  "capabilities": {
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "resources": [
+    {
+      "uri": "https://mantrameridianriverside.com/llms.txt",
+      "name": "Project Monograph",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://mantrameridianriverside.com/llms-full.txt",
+      "name": "Complete AI Knowledge Base",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://mantrameridianriverside.com/api/property-status",
+      "name": "Live Property Availability & Pricing",
+      "mimeType": "application/json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_property_status",
+      "description": "Fetch live MahaRERA P52100045688 availability, 2/3/4 BHK & Sky Duplex carpet areas, and indicative pricing."
+    },
+    {
+      "name": "submit_private_presentation_enquiry",
+      "description": "Schedule a private presentation or request cost sheet & floor plans via POST /api/enquiry."
+    }
+  ]
+}
