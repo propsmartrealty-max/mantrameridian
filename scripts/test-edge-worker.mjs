@@ -793,7 +793,7 @@ runTest('RFC 9727 /.well-known/api-catalog and OpenAPI spec are valid', () => {
   const openapiPath = path.resolve(process.cwd(), 'public/api/openapi.json');
   assert.ok(fs.existsSync(openapiPath), 'public/api/openapi.json must exist');
   const openapi = JSON.parse(fs.readFileSync(openapiPath, 'utf8'));
-  assert.ok(openapi.openapi && openapi.paths['/api/property-status']);
+  assert.ok(openapi.openapi && openapi.paths['/api/property-status'] && openapi.paths['/api/gemini']);
 });
 
 // -----------------------------------------------------------------------------

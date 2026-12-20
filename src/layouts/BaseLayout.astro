@@ -4,6 +4,7 @@ import LuxuryFooter from '../components/Footer/LuxuryFooter.astro';
 import PersistentMobileBar from '../components/Mobile/PersistentMobileBar.astro';
 import FloatingWhatsApp from '../components/Navigation/FloatingWhatsApp.astro';
 import PrivatePresentationDrawer from '../components/Enquiry/PrivatePresentationDrawer';
+import GeminiConcierge from '../components/AI/GeminiConcierge';
 import { projectData } from '../data/project';
 import { defaultMetaKeywords, meridianKeywordEcosystem, resolveRouteKeywords } from '../data/keywords';
 import { aggregateRatingData, verifiedReviews } from '../data/reviews';
@@ -1276,6 +1277,9 @@ const bingSiteVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION || i
 
     {/* 3-Step Luxury Private Presentation Modal Island */}
     <PrivatePresentationDrawer client:idle />
+
+    {/* Interactive Gemini AI Property Concierge */}
+    <GeminiConcierge client:idle />
 
     {/* Luxury Architectural Footer */}
     <LuxuryFooter />

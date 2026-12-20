@@ -50,6 +50,27 @@
           "type": "text/html"
         }
       ]
+    },
+    {
+      "anchor": "https://mantrameridianriverside.com/api/gemini",
+      "service-desc": [
+        {
+          "href": "https://mantrameridianriverside.com/api/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://mantrameridianriverside.com/llms-full.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://mantrameridianriverside.com/api/gemini",
+          "type": "application/json"
+        }
+      ]
     }
   ]
 }

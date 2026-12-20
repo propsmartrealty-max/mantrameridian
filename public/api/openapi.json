@@ -63,6 +63,26 @@
           }
         }
       }
+    },
+    "/api/gemini": {
+      "get": {
+        "operationId": "getGeminiConciergeStatus",
+        "summary": "Gemini AI Property Concierge metadata and health status",
+        "responses": {
+          "200": {
+            "description": "Concierge status JSON"
+          }
+        }
+      },
+      "post": {
+        "operationId": "askGeminiConcierge",
+        "summary": "Ask the Gemini AI Property Concierge grounded questions on Mantra Meridian Riverside",
+        "responses": {
+          "200": {
+            "description": "Grounded AI answer JSON"
+          }
+        }
+      }
     }
   }
 }
