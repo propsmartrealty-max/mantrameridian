@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>Mantra Meridian</ShortName>
+  <Description>Search Mantra Meridian Riverside Balewadi residences, floor plans, MahaRERA P52100045688, pricing, and research essays.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <OutputEncoding>UTF-8</OutputEncoding>
+  <Url type="application/json" template="https://mantrameridianriverside.com/api/search/?q={searchTerms}" />
+  <Url type="text/html" template="https://mantrameridianriverside.com/mantra-meridian-riverside/residences/?q={searchTerms}" />
+</OpenSearchDescription>

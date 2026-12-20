@@ -220,6 +220,21 @@ Allow: /llms-full.txt
 User-agent: DuckAssistBot
 Allow: /
 
+User-agent: GrokBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai-index.json
+
+User-agent: xAI-Bot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
 # ── REAL ESTATE AGGREGATORS (whitelist for link authority) ─────────────────────
 User-agent: 99acres-bot
 Allow: /

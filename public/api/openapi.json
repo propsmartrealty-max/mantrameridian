@@ -83,6 +83,17 @@
           }
         }
       }
+    },
+    "/api/search/": {
+      "get": {
+        "operationId": "searchPropertyKnowledgeBase",
+        "summary": "Search across residences, 24+ FAQs, and 16 editorial essays in JSON or Markdown",
+        "responses": {
+          "200": {
+            "description": "Ranked search results"
+          }
+        }
+      }
     }
   }
 }
