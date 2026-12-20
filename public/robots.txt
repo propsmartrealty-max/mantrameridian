@@ -81,6 +81,73 @@ Allow: /llms-full.txt
 User-agent: Google-Safety
 Allow: /
 
+User-agent: Google-CloudVertexBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai-index.json
+
+User-agent: Google-NotebookLM
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai-index.json
+
+User-agent: Gemini-Deep-Research
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai-index.json
+
+User-agent: GoogleAgent-Mariner
+Allow: /
+
+User-agent: Google-Pinpoint
+Allow: /
+
+User-agent: Storebot-Google
+Allow: /
+
+User-agent: APIs-Google
+Allow: /
+
+User-agent: FeedFetcher-Google
+Allow: /
+
+User-agent: Google-Read-Aloud
+Allow: /
+
+User-agent: DuplexWeb-Google
+Allow: /
+
+User-agent: Google-Site-Verification
+Allow: /
+
+User-agent: Chrome-Lighthouse
+Allow: /
+
+# ── CLOUDFLARE INFRASTRUCTURE & AI SEARCH ──────────────────────────────────────
+User-agent: Cloudflare-AutoRAG
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai-index.json
+
+User-agent: Cloudflare-AI-Search
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai-index.json
+
+User-agent: Cloudflare-Observatory
+Allow: /
+
+User-agent: Cloudflare-SSLDetector
+Allow: /
+
+User-agent: Cloudflare-Healthchecks
+Allow: /
+
 # ── MICROSOFT BING ─────────────────────────────────────────────────────────────
 User-agent: Bingbot
 Allow: /

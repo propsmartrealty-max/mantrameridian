@@ -214,7 +214,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
     response.headers.set('Link', discoveryLinks);
   }
 
-  // Ensure Verified White Bots receive explicit indexing signals (keep /properties/* noindex, follow)
+  // Ensure Verified White Bots & Cloudflare/Google Infra receive explicit indexing & whitelist signals (keep /properties/* noindex, follow)
+  if (botInfo.isGoogleInfra || botInfo.isCloudflareInfra) {
+    response.headers.set('X-Edge-Whitelist', 'Cloudflare-Google-Infra');
+  }
   if (url.pathname.startsWith('/properties')) {
     response.headers.set('X-Robots-Tag', 'noindex, follow');
   } else if (botInfo.isWhiteBot) {

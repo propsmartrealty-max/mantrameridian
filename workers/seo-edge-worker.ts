@@ -374,7 +374,7 @@ export default {
       isExploitPayload = true; // Malformed percent-encoding is treated as hostile
     }
 
-    if (isPathTraversal || isNullByte || isKnownProbe || isMaliciousScanner || isExploitPayload) {
+    if (!(botInfo.isCloudflareInfra || botInfo.isGoogleInfra) && (isPathTraversal || isNullByte || isKnownProbe || isMaliciousScanner || isExploitPayload)) {
       return new Response('Forbidden: Access Denied by Cloudflare Edge Security Fortress', {
         status: 403,
         headers: {
@@ -910,6 +910,10 @@ export default {
       const responseToCache = new Response(response.body, response);
       responseToCache.headers.delete('Set-Cookie');
       ctx.waitUntil(cache.put(cacheKey, responseToCache));
+    }
+
+    if (botInfo.isGoogleInfra || botInfo.isCloudflareInfra) {
+      response.headers.set('X-Edge-Whitelist', 'Cloudflare-Google-Infra');
     }
 
     // Cookies: strictly only for human visitors, set AFTER cache.put() on final response only

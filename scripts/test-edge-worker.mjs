@@ -797,6 +797,54 @@ runTest('RFC 9727 /.well-known/api-catalog and OpenAPI spec are valid', () => {
 });
 
 // -----------------------------------------------------------------------------
+// 19. Cloudflare & Google Infrastructure Whitelist Tests
+// -----------------------------------------------------------------------------
+runTest('identifyWhiteBot whitelists entire Cloudflare & Google infrastructure via UA and ASN', () => {
+  const cfSsl = identifyWhiteBot('Cloudflare-SSLDetector');
+  assert.equal(cfSsl.isWhiteBot, true);
+  assert.equal(cfSsl.isCloudflareInfra, true);
+  assert.equal(cfSsl.botType, 'Cloudflare-Infra');
+
+  const cfAsn = identifyWhiteBot('CustomEdgeFetch/1.0', { asn: 13335 });
+  assert.equal(cfAsn.isWhiteBot, true);
+  assert.equal(cfAsn.isCloudflareInfra, true);
+
+  const googleNotebook = identifyWhiteBot('Google-NotebookLM');
+  assert.equal(googleNotebook.isWhiteBot, true);
+  assert.equal(googleNotebook.isGooglebot, true);
+  assert.equal(googleNotebook.isGoogleInfra, true);
+
+  const geminiResearch = identifyWhiteBot('Gemini-Deep-Research');
+  assert.equal(geminiResearch.isWhiteBot, true);
+  assert.equal(geminiResearch.isGoogleInfra, true);
+
+  const googleCloudAsn = identifyWhiteBot('GoogleCloudService/1.0', { asn: 396982 });
+  assert.equal(googleCloudAsn.isWhiteBot, true);
+  assert.equal(googleCloudAsn.isGoogleInfra, true);
+  assert.equal(googleCloudAsn.botType, 'Google-Infra-ASN');
+});
+
+await runAsyncTest('Worker emits X-Edge-Whitelist: Cloudflare-Google-Infra for Google and Cloudflare infra', async () => {
+  const mockHtml = `<!DOCTYPE html><html><head><title>Test Page</title></head><body><h1>Mantra Meridian</h1></body></html>`;
+  const env = {
+    ASSETS: {
+      fetch: async () => new Response(mockHtml, {
+        status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' }
+      })
+    }
+  };
+  const req = new Request('https://mantrameridianriverside.com/', {
+    headers: {
+      'User-Agent': 'Google-InspectionTool/1.0'
+    }
+  });
+  const res = await worker.fetch(req, env, mockCtx);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('X-Edge-Whitelist'), 'Cloudflare-Google-Infra');
+});
+
+// -----------------------------------------------------------------------------
 // Test Summary
 // -----------------------------------------------------------------------------
 console.log(`\n📊 Test Suite Complete: ${passedTests}/${totalTests} tests passed.`);
