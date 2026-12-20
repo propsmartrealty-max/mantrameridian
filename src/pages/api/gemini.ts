@@ -5,7 +5,7 @@ import { residencesData } from '../../data/residences';
 
 export const prerender = false;
 
-const GEMINI_MODEL = 'gemini-2.5-flash';
+const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 const SYSTEM_INSTRUCTION = `You are the Official AI Property Concierge for Mantra Meridian Riverside in Balewadi, Pune (developed by Mantra Properties).
