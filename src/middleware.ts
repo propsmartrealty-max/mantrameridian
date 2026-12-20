@@ -209,8 +209,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
     );
   }
 
-  // Ensure Verified White Bots receive explicit indexing signals
-  if (botInfo.isWhiteBot) {
+  // Ensure Verified White Bots receive explicit indexing signals (keep /properties/* noindex, follow)
+  if (url.pathname.startsWith('/properties')) {
+    response.headers.set('X-Robots-Tag', 'noindex, follow');
+  } else if (botInfo.isWhiteBot) {
     response.headers.set('X-Robots-Tag', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
     response.headers.set('X-Crawler-Priority', 'Tier-1-Verified-WhiteBot');
     response.headers.set('X-WhiteBot-Type', botInfo.botType);

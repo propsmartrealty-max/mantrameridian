@@ -146,3 +146,10 @@
   Cross-Origin-Resource-Policy: same-origin
   Timing-Allow-Origin: *
   Access-Control-Allow-Origin: *
+
+# De-indexed programmatic doorway routes (placed after /* so it overrides X-Robots-Tag)
+/properties/
+  X-Robots-Tag: noindex, follow
+
+/properties/*
+  X-Robots-Tag: noindex, follow
