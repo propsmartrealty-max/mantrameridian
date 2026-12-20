@@ -3,6 +3,12 @@
   "description": "Official A2A-discoverable real estate advisory agent for Mantra Meridian Riverside, Balewadi, Pune (MahaRERA P52100045688).",
   "url": "https://mantrameridianriverside.com/",
   "version": "1.0.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://mantrameridianriverside.com/",
+      "protocolBinding": "HTTP+JSON"
+    }
+  ],
   "provider": {
     "organization": "Mantra Meridian Riverside",
     "url": "https://mantrameridianriverside.com/"

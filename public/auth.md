@@ -1,3 +1,5 @@
+# Auth.md
+
 # Agent Authentication & Access Guide — Mantra Meridian Riverside
 
 > Official authentication and public API access guide for AI agents, crawlers, and integration clients interacting with `https://mantrameridianriverside.com`.

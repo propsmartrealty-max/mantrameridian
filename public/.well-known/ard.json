@@ -2,6 +2,33 @@
   "version": "1.0",
   "name": "Mantra Meridian Riverside",
   "url": "https://mantrameridianriverside.com/",
+  "entries": [
+    {
+      "id": "api-catalog",
+      "type": "api-catalog",
+      "url": "https://mantrameridianriverside.com/.well-known/api-catalog"
+    },
+    {
+      "id": "openapi",
+      "type": "service-desc",
+      "url": "https://mantrameridianriverside.com/api/openapi.json"
+    },
+    {
+      "id": "mcp-server",
+      "type": "mcp",
+      "url": "https://mantrameridianriverside.com/.well-known/mcp/server-card.json"
+    },
+    {
+      "id": "a2a-agent",
+      "type": "a2a",
+      "url": "https://mantrameridianriverside.com/.well-known/agent-card.json"
+    },
+    {
+      "id": "llms-full",
+      "type": "llms-txt",
+      "url": "https://mantrameridianriverside.com/llms-full.txt"
+    }
+  ],
   "capabilities": {
     "markdownNegotiation": true,
     "apiCatalog": "https://mantrameridianriverside.com/.well-known/api-catalog",
