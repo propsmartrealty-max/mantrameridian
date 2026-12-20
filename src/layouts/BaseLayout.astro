@@ -35,12 +35,12 @@ const {
 const routeKeywordProfile = resolveRouteKeywords(Astro.url.pathname);
 
 // If the page provided a specific custom keywords string or array (different from defaultMetaKeywords), use that, otherwise use routeKeywordProfile.targetKeywords
-const finalKeywords = (rawKeywords && rawKeywords !== defaultMetaKeywords)
-  ? (Array.isArray(rawKeywords) ? rawKeywords.join(', ') : rawKeywords)
-  : routeKeywordProfile.targetKeywords;
+// Cap to max 8 concise phrases to comply with Google anti-keyword-stuffing standards
+const rawResolvedKeywords = (rawKeywords && rawKeywords !== defaultMetaKeywords)
+  ? (Array.isArray(rawKeywords) ? rawKeywords : rawKeywords.split(',').map((k: string) => k.trim()))
+  : routeKeywordProfile.targetKeywords.split(',').map((k: string) => k.trim());
 
-const finalBrandAliases = routeKeywordProfile.brandAliases;
-const finalSearchAuthority = routeKeywordProfile.searchAuthority;
+const finalKeywords = rawResolvedKeywords.filter(Boolean).slice(0, 8).join(', ');
 const keywords = finalKeywords;
 
 // Authoritative canonical URL normalization strictly matching trailing-slash routing
@@ -1078,8 +1078,6 @@ const bingSiteVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION || i
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={finalKeywords} />
-    <meta name="brand-aliases" content={finalBrandAliases} />
-    <meta name="search-authority" content={finalSearchAuthority} />
     <link rel="canonical" href={computedCanonical} />
     <link rel="alternate" hreflang="en" href={computedCanonical} />
     <link rel="alternate" hreflang="en-IN" href={computedCanonical} />
