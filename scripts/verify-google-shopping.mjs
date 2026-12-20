@@ -73,8 +73,8 @@ items.forEach((item, idx) => {
 const baseLayoutContent = fs.readFileSync(BASE_LAYOUT, 'utf8');
 assert(baseLayoutContent.includes('"@type": "Product"'), 'BaseLayout coreGraph includes Product schema');
 assert(baseLayoutContent.includes('"@id": "https://mantrameridianriverside.com/#flagship-residences-product"'), 'BaseLayout defines flagship residences product');
-assert(baseLayoutContent.includes('"@type": "AggregateRating"'), 'BaseLayout includes AggregateRating');
-assert(baseLayoutContent.includes('"ratingValue": aggregateRatingData.ratingValue'), 'BaseLayout binds 4.9 star ratingValue');
+assert(!baseLayoutContent.includes('"@type": "AggregateRating"'), 'BaseLayout omits self-serving AggregateRating per Google Spam Policy');
+assert(!baseLayoutContent.includes('"ratingValue": aggregateRatingData.ratingValue'), 'BaseLayout omits self-serving ratingValue');
 assert(baseLayoutContent.includes('"hasMerchantReturnPolicy"'), 'BaseLayout Product offer has MerchantReturnPolicy');
 assert(baseLayoutContent.includes('"shippingDetails"'), 'BaseLayout Product offer has OfferShippingDetails');
 assert(baseLayoutContent.includes('"validFrom": "2025-01-01"'), 'BaseLayout Product offer has validFrom');
@@ -82,21 +82,21 @@ assert(baseLayoutContent.includes('"validFrom": "2025-01-01"'), 'BaseLayout Prod
 // 6. Typology Pages Rich Snippet & Product Hardening
 const duplexContent = fs.readFileSync(DUPLEX_PAGE, 'utf8');
 assert(duplexContent.includes('"Product"'), 'duplex.astro declares Product schema');
-assert(duplexContent.includes('aggregateRatingData.ratingValue'), 'duplex.astro binds 5-star aggregateRating');
+assert(!duplexContent.includes('aggregateRatingData.ratingValue'), 'duplex.astro omits self-serving aggregateRating');
 assert(duplexContent.includes('"shippingDetails"'), 'duplex.astro includes OfferShippingDetails');
 assert(duplexContent.includes('"deliveryTime"'), 'duplex.astro includes deliveryTime under shippingDetails');
 assert(duplexContent.includes('"validFrom": "2025-01-01"'), 'duplex.astro includes validFrom in offers');
 
 const penthouseContent = fs.readFileSync(PENTHOUSE_PAGE, 'utf8');
 assert(penthouseContent.includes('"Product"'), 'penthouse.astro declares Product schema');
-assert(penthouseContent.includes('aggregateRatingData.ratingValue'), 'penthouse.astro binds 5-star aggregateRating');
+assert(!penthouseContent.includes('aggregateRatingData.ratingValue'), 'penthouse.astro omits self-serving aggregateRating');
 assert(penthouseContent.includes('"shippingDetails"'), 'penthouse.astro includes OfferShippingDetails');
 assert(penthouseContent.includes('"deliveryTime"'), 'penthouse.astro includes deliveryTime under shippingDetails');
 assert(penthouseContent.includes('"validFrom": "2025-01-01"'), 'penthouse.astro includes validFrom in offers');
 
 const priceContent = fs.readFileSync(PRICE_PAGE, 'utf8');
 assert(priceContent.includes('"Product"'), 'price.astro declares Product pricing schema');
-assert(priceContent.includes('aggregateRatingData.ratingValue'), 'price.astro binds 5-star aggregateRating');
+assert(!priceContent.includes('aggregateRatingData.ratingValue'), 'price.astro omits self-serving aggregateRating');
 assert(priceContent.includes('"shippingDetails"'), 'price.astro includes OfferShippingDetails');
 assert(priceContent.includes('"deliveryTime"'), 'price.astro includes deliveryTime under shippingDetails');
 assert(priceContent.includes('"validFrom": "2025-01-01"'), 'price.astro includes validFrom in offers');

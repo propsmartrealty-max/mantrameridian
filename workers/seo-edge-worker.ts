@@ -266,8 +266,7 @@ export function generateSitelinksSearchBoxJsonLd(): string {
       "Mantra Meridian",
       "Mantra Balewadi",
       "Mantra Riverside Balewadi",
-      "Mantra Meridian Balewadi",
-      "Mantra Riverride Balewadi"
+      "Mantra Meridian Balewadi"
     ],
     "potentialAction": {
       "@type": "SearchAction",
@@ -618,7 +617,7 @@ export default {
         'Mantra Riverside Luxury River-Facing Homes',
         'Mantra Meridian Balewadi Signature Sky Duplex',
         'Mantra Meridian Riverside Balewadi Masterplan',
-        'Mantra Riverride Balewadi Riverfront Residences'
+        'Mantra Meridian Riverside Balewadi Residences'
       ];
       let altCounter = 0;
 
@@ -693,21 +692,7 @@ export default {
             }
           }
         })
-        // 6C. White Bot Accordion & Hidden Tab Auto-Expansion
-        .on('details', {
-          element(el: any) {
-            if (botInfo.shouldExpandDetails) {
-              el.setAttribute('open', '');
-            }
-          }
-        })
-        .on('[aria-hidden="true"]', {
-          element(el: any) {
-            if (botInfo.isWhiteBot) {
-              el.setAttribute('aria-hidden', 'false');
-            }
-          }
-        })
+        // 6C. Identical DOM for bots and humans (zero cloaking / bot-only attribute mutation)
         .on('[hidden]', {
           element(el: any) {
             if (botInfo.isWhiteBot) {
@@ -901,7 +886,7 @@ export default {
         response.headers.set(headerName, headerValue);
       }
       response.headers.set('X-Edge-Keywords', routeKeywords.edgeKeywordsHeader);
-      response.headers.set('X-Edge-Keywords-Permutations', 'mantra balewadi, mantra meridian, mantra meridian balewadi, mantra riverside balewadi, mantra riverride balewadi, mantra meridian riverside balewadi');
+      response.headers.set('X-Edge-Keywords-Permutations', 'mantra balewadi, mantra meridian, mantra meridian balewadi, mantra riverside balewadi, mantra meridian riverside balewadi');
     }
 
     // Asynchronously store into caches.default with Set-Cookie stripped!

@@ -132,29 +132,6 @@ const residenceSchema = {
           }
         }
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": aggregateRatingData.ratingValue,
-        "bestRating": aggregateRatingData.bestRating,
-        "worstRating": aggregateRatingData.worstRating,
-        "ratingCount": aggregateRatingData.ratingCount,
-        "reviewCount": aggregateRatingData.reviewCount
-      },
-      "review": reviewsToAttach.map((rev) => ({
-        "@type": "Review",
-        "author": {
-          "@type": "Person",
-          "name": rev.author
-        },
-        "datePublished": rev.date,
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": rev.rating,
-          "bestRating": 5,
-          "worstRating": 1
-        },
-        "reviewBody": rev.body
-      })),
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Sr. No.: 45, 13, Balewadi Village Rd, nr. Mamta Dining Hall, Balewadi",

@@ -327,21 +327,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
           }
         }
       })
-      // D. White Bot Content Accessibility: Auto-expand FAQ accordions for verified bots
-      .on('details', {
-        element(el: any) {
-          if (botInfo.shouldExpandDetails) {
-            el.setAttribute('open', '');
-          }
-        }
-      })
-      // E. Voice Search & Speakable Heading Markers
+      // E. Voice Search & Speakable Heading Markers (identical DOM for bots and humans — zero cloaking)
       .on('h1, h2, .speakable-summary', {
         element(el: any) {
           el.setAttribute('data-speakable', 'true');
         }
       })
-      // F. Core Web Vitals LCP Hero Image Prioritization & Dynamic Keyword Alt Text Rotator
+      // F. Core Web Vitals LCP Hero Image Prioritization (no rotational keyword alt-stuffing)
       .on('img', {
         element(el: any) {
           const src = el.getAttribute('src') || '';
@@ -349,14 +341,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
           const isHero = src.includes('mantra-meridian-hero') || className.includes('hero') || el.hasAttribute('data-hero');
           const currentAlt = el.getAttribute('alt') || '';
 
-          // Ensure 100% Image SEO score with authoritative 5-keyword alt descriptions
           if (!currentAlt || currentAlt === 'image' || currentAlt === 'photo' || currentAlt === 'hero') {
-            if (isHero) {
-              el.setAttribute('alt', 'Mantra Meridian Balewadi | Mantra Riverside Balewadi Architecture');
-            } else {
-              el.setAttribute('alt', TARGET_IMAGE_ALTS[altCounter % TARGET_IMAGE_ALTS.length]);
-              altCounter++;
-            }
+            el.setAttribute(
+              'alt',
+              isHero
+                ? 'Mantra Meridian Riverside Balewadi Architectural Facade'
+                : 'Mantra Meridian Riverside Balewadi Residences'
+            );
           }
 
           if (isHero) {

@@ -97,26 +97,6 @@ const penthouseSchema = {
         "name": "Mantra Properties"
       },
       "category": "Real Estate > Residential Apartments > Penthouses & Sky Villas",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": aggregateRatingData.ratingValue,
-        "bestRating": aggregateRatingData.bestRating,
-        "worstRating": aggregateRatingData.worstRating,
-        "ratingCount": aggregateRatingData.ratingCount,
-        "reviewCount": aggregateRatingData.reviewCount
-      },
-      "review": verifiedReviews.slice(0, 3).map((rev) => ({
-        "@type": "Review",
-        "author": { "@type": "Person", "name": rev.author },
-        "datePublished": rev.date,
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": rev.rating,
-          "bestRating": 5,
-          "worstRating": 1
-        },
-        "reviewBody": rev.body
-      })),
       "offers": {
         "@type": "AggregateOffer",
         "url": "https://mantrameridianriverside.com/penthouse/",
