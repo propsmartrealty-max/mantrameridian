@@ -48,7 +48,7 @@ export default function GeminiConcierge() {
     setLoading(true);
 
     try {
-      const res = await fetch('/api/gemini', {
+      const res = await fetch('/api/gemini/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
