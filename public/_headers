@@ -153,3 +153,15 @@
 
 /properties/*
   X-Robots-Tag: noindex, follow
+
+
+# RFC 9727 API Catalog & OpenAPI Spec
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+
+/api/openapi.json
+  Content-Type: application/openapi+json; charset=utf-8
+  Cache-Control: public, max-age=86400
+  Access-Control-Allow-Origin: *

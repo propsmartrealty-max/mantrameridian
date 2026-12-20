@@ -1,0 +1,55 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://mantrameridianriverside.com/api/property-status",
+      "service-desc": [
+        {
+          "href": "https://mantrameridianriverside.com/api/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://mantrameridianriverside.com/mantra-meridian-riverside/artifacts/",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://mantrameridianriverside.com/api/property-status",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://mantrameridianriverside.com/api/oembed.json",
+      "service-desc": [
+        {
+          "href": "https://mantrameridianriverside.com/api/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://mantrameridianriverside.com/llms.txt",
+          "type": "text/plain"
+        }
+      ]
+    },
+    {
+      "anchor": "https://mantrameridianriverside.com/api/enquiry",
+      "service-desc": [
+        {
+          "href": "https://mantrameridianriverside.com/api/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://mantrameridianriverside.com/mantra-meridian-riverside/faq/",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

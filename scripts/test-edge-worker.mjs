@@ -777,6 +777,26 @@ await runAsyncTest('Markdown for Agents negotiates Accept: text/markdown and str
 });
 
 // -----------------------------------------------------------------------------
+// 18. RFC 9727 API Catalog & OpenAPI Spec Validation
+// -----------------------------------------------------------------------------
+runTest('RFC 9727 /.well-known/api-catalog and OpenAPI spec are valid', () => {
+  const catalogPath = path.resolve(process.cwd(), 'public/.well-known/api-catalog');
+  assert.ok(fs.existsSync(catalogPath), 'public/.well-known/api-catalog must exist');
+  const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+  assert.ok(Array.isArray(catalog.linkset) && catalog.linkset.length >= 2);
+  for (const entry of catalog.linkset) {
+    assert.ok(typeof entry.anchor === 'string' && entry.anchor.startsWith('https://'));
+    assert.ok(Array.isArray(entry['service-desc']) && entry['service-desc'].length > 0);
+    assert.ok(Array.isArray(entry['service-doc']) && entry['service-doc'].length > 0);
+  }
+
+  const openapiPath = path.resolve(process.cwd(), 'public/api/openapi.json');
+  assert.ok(fs.existsSync(openapiPath), 'public/api/openapi.json must exist');
+  const openapi = JSON.parse(fs.readFileSync(openapiPath, 'utf8'));
+  assert.ok(openapi.openapi && openapi.paths['/api/property-status']);
+});
+
+// -----------------------------------------------------------------------------
 // Test Summary
 // -----------------------------------------------------------------------------
 console.log(`\n📊 Test Suite Complete: ${passedTests}/${totalTests} tests passed.`);

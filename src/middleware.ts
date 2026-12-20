@@ -133,6 +133,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     pathname.startsWith('/assets') ||
     pathname.startsWith('/_astro') ||
     pathname.startsWith('/_image') ||
+    pathname.startsWith('/.well-known/') ||
     /\.[a-zA-Z0-9]+$/.test(pathname)
   );
 

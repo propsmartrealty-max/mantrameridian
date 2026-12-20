@@ -1,0 +1,68 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mantra Meridian Riverside Balewadi Public API",
+    "version": "1.0.0",
+    "description": "Machine-readable API specification for Mantra Meridian Riverside (MahaRERA P52100045688), Balewadi, Pune — covering live property availability, oEmbed discovery, and private presentation enquiries.",
+    "contact": {
+      "name": "Mantra Meridian Riverside Concierge",
+      "url": "https://mantrameridianriverside.com/",
+      "email": "sales@mantrameridianriverside.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://mantrameridianriverside.com",
+      "description": "Production Cloudflare Edge"
+    }
+  ],
+  "paths": {
+    "/api/property-status": {
+      "get": {
+        "operationId": "getPropertyStatus",
+        "summary": "Live project availability, MahaRERA status, and typology matrix",
+        "responses": {
+          "200": {
+            "description": "JSON inventory and MahaRERA status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/oembed.json": {
+      "get": {
+        "operationId": "getOEmbed",
+        "summary": "oEmbed JSON discovery endpoint for Mantra Meridian Riverside",
+        "responses": {
+          "200": {
+            "description": "oEmbed metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/enquiry": {
+      "post": {
+        "operationId": "submitEnquiry",
+        "summary": "Submit a private presentation or brochure request",
+        "responses": {
+          "200": {
+            "description": "Enquiry accepted"
+          }
+        }
+      }
+    }
+  }
+}
