@@ -8,7 +8,7 @@ export const GET: APIRoute = async () => {
   
   const itemsXml = journalArticles.map((article) => {
     const articleUrl = `${siteUrl}/mantra-meridian-riverside/journal/${article.slug}/`;
-    const pubDate = new Date('2026-08-01T08:00:00+05:30').toUTCString();
+    const pubDate = new Date(article.isoDate || '2026-08-01T08:00:00+05:30').toUTCString();
     
     const enclosureUrl = article.heroImage.startsWith('http')
       ? article.heroImage
