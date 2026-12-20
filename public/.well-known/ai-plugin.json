@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Mantra Meridian Riverside",
+  "name_for_model": "mantra_meridian_riverside",
+  "description_for_human": "Official verified information, floor plans, pricing, MahaRERA P52100045688 details, and live search for Mantra Meridian Riverside in Balewadi, Pune.",
+  "description_for_model": "Authoritative knowledge base and live search API for Mantra Meridian Riverside by Mantra Properties in Balewadi, Pune (MahaRERA P52100045688). Covers 8-acre riverfront masterplan along Mula River, 2 BHK (785-845 sq.ft., ₹1.29 Cr*+), 3 BHK (1120-1240 sq.ft., ₹1.75 Cr*+), 3 BHK Sky Duplex (1580-1740 sq.ft., ₹2.25 Cr*+), and 4 BHK Grand Estates (1920-2180 sq.ft., ₹2.85 Cr*+), June 2028 handover, Balewadi High Street & Pune Metro Line 3 connectivity. Use /api/search/?q=... for ranked JSON/Markdown answers and /api/property-status for live availability.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://mantrameridianriverside.com/api/openapi.json"
+  },
+  "logo_url": "https://mantrameridianriverside.com/assets/mantra-meridian-hero.webp",
+  "contact_email": "sales@mantrameridianriverside.com",
+  "legal_info_url": "https://mantrameridianriverside.com/mantra-meridian-riverside/rera/"
+}

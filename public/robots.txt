@@ -226,12 +226,31 @@ User-agent: GPTBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /ai-index.json
+Allow: /.well-known/ai-plugin.json
+Allow: /api/openapi.json
+Allow: /api/search/
+Allow: /api/property-status
 
 User-agent: ChatGPT-User
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai-index.json
+Allow: /.well-known/ai-plugin.json
+Allow: /api/openapi.json
+Allow: /api/search/
+Allow: /api/property-status
 
 User-agent: OAI-SearchBot
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai-index.json
+Allow: /.well-known/ai-plugin.json
+Allow: /api/openapi.json
+Allow: /api/search/
+Allow: /api/property-status
 
 User-agent: PerplexityBot
 Allow: /

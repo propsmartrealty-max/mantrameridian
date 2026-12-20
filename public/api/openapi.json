@@ -10,6 +10,10 @@
       "email": "sales@mantrameridianriverside.com"
     }
   },
+  "externalDocs": {
+    "description": "Complete LLM & AI Search Knowledge Monograph",
+    "url": "https://mantrameridianriverside.com/llms-full.txt"
+  },
   "servers": [
     {
       "url": "https://mantrameridianriverside.com",
@@ -20,6 +24,7 @@
     "/api/property-status": {
       "get": {
         "operationId": "getPropertyStatus",
+        "x-openai-isConsequential": false,
         "summary": "Live project availability, MahaRERA status, and typology matrix",
         "responses": {
           "200": {
@@ -38,6 +43,7 @@
     "/api/oembed.json": {
       "get": {
         "operationId": "getOEmbed",
+        "x-openai-isConsequential": false,
         "summary": "oEmbed JSON discovery endpoint for Mantra Meridian Riverside",
         "responses": {
           "200": {
@@ -67,6 +73,7 @@
     "/api/gemini/": {
       "get": {
         "operationId": "getGeminiConciergeStatus",
+        "x-openai-isConsequential": false,
         "summary": "Gemini AI Property Concierge metadata and health status",
         "responses": {
           "200": {
@@ -87,6 +94,7 @@
     "/api/search/": {
       "get": {
         "operationId": "searchPropertyKnowledgeBase",
+        "x-openai-isConsequential": false,
         "summary": "Search across residences, 24+ FAQs, and 16 editorial essays in JSON or Markdown",
         "responses": {
           "200": {
