@@ -1,6 +1,7 @@
 import { defineMiddleware } from 'astro:middleware';
 import { identifyWhiteBot } from './utils/bot-detection';
 import { resolveRouteKeywords } from './data/keywords';
+import { acceptsMarkdown, estimateMarkdownTokens, htmlToCleanMarkdown } from './utils/markdown-negotiation';
 
 // Edge runtime resilience: ensure MessageChannel exists on global scope
 if (typeof (globalThis as any).MessageChannel === 'undefined') {
@@ -225,6 +226,28 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const routeKeywords = resolveRouteKeywords(url.pathname);
 
   if (contentType.includes('text/html')) {
+    response.headers.set('Vary', 'Accept, Accept-Encoding, User-Agent');
+
+    // Markdown for Agents: Accept: text/markdown content negotiation
+    if (response.status === 200 && acceptsMarkdown(acceptHeader)) {
+      const html = await response.text();
+      const markdown = htmlToCleanMarkdown(html, url.toString());
+      const tokens = estimateMarkdownTokens(markdown);
+      return new Response(markdown, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/markdown; charset=utf-8',
+          'Vary': 'Accept, Accept-Encoding, User-Agent',
+          'x-markdown-tokens': String(tokens),
+          'Content-Signal': 'ai-train=yes, ai-search=yes',
+          'Cache-Control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400',
+          'X-Robots-Tag': url.pathname.startsWith('/properties') ? 'noindex, follow' : 'index, follow',
+          'X-Edge-PoP': cfColo,
+          'X-Edge-Execution-Time': `${edgeDuration}ms`
+        }
+      });
+    }
+
     response.headers.set(
       'Cache-Control',
       'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800'
@@ -249,12 +272,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
       .on('head', {
         element(head: any) {
           const nriMeta = isNRI ? '<meta name="target-market" content="NRI Luxury Property Investment" />\n' : '';
-          const targetKeywords = routeKeywords.targetKeywords;
-          const brandAliases = routeKeywords.brandAliases;
-          const searchAuthority = routeKeywords.searchAuthority;
 
           head.append(
-            `<meta name="keywords" content="${targetKeywords}" />\n<meta name="brand-aliases" content="${brandAliases}" />\n<meta name="search-authority" content="${searchAuthority}" />\n<meta name="cf-edge-pop" content="${cfColo}" />\n<meta name="cf-edge-speed" content="${edgeDuration}ms" />\n<meta name="cf-edge-geo" content="${cfCity}, ${cfRegion}, ${cfCountry}" />\n<meta name="cf-edge-market" content="${marketTag}" />\n${nriMeta}<meta property="og:locality" content="Balewadi" />\n<meta property="og:region" content="Maharashtra" />\n<meta property="og:postal-code" content="411045" />\n<meta property="og:country-name" content="India" />\n<link rel="dns-prefetch" href="//fonts.googleapis.com" />\n<link rel="dns-prefetch" href="//fonts.gstatic.com" />\n<link rel="dns-prefetch" href="//maps.google.com" />\n<link rel="dns-prefetch" href="//www.google.com" />\n<link rel="dns-prefetch" href="//www.google-analytics.com" />\n<link rel="dns-prefetch" href="//www.googletagmanager.com" />\n`,
+            `<meta name="cf-edge-pop" content="${cfColo}" />\n<meta name="cf-edge-speed" content="${edgeDuration}ms" />\n<meta name="cf-edge-geo" content="${cfCity}, ${cfRegion}, ${cfCountry}" />\n<meta name="cf-edge-market" content="${marketTag}" />\n${nriMeta}<meta property="og:locality" content="Balewadi" />\n<meta property="og:region" content="Maharashtra" />\n<meta property="og:postal-code" content="411045" />\n<meta property="og:country-name" content="India" />\n<link rel="dns-prefetch" href="//fonts.googleapis.com" />\n<link rel="dns-prefetch" href="//fonts.gstatic.com" />\n<link rel="dns-prefetch" href="//maps.google.com" />\n<link rel="dns-prefetch" href="//www.google.com" />\n<link rel="dns-prefetch" href="//www.google-analytics.com" />\n<link rel="dns-prefetch" href="//www.googletagmanager.com" />\n`,
             { html: true }
           );
         }

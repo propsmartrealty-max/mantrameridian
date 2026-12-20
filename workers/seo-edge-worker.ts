@@ -22,6 +22,7 @@
 import { identifyWhiteBot, type WhiteBotInfo } from '../src/utils/bot-detection.ts';
 import { getGoogleEdgeAccessToken } from '../src/lib/google-auth-edge.ts';
 import { resolveRouteKeywords } from '../src/data/keywords.ts';
+import { acceptsMarkdown, estimateMarkdownTokens, htmlToCleanMarkdown } from '../src/utils/markdown-negotiation.ts';
 const serviceAccountFallback: { client_email?: string; private_key?: string } = {};
 
 export interface ExecutionContext {
@@ -524,9 +525,12 @@ export default {
         cache = (globalThis as any).caches.default;
         const normalizedUrl = getNormalizedCacheUrl(url);
 
-        // Separate cache variant for White Bots vs Humans so bots always receive pre-expanded DOM
+        // Separate cache variant for Markdown, White Bots, or Humans
+        const wantsMarkdown = acceptsMarkdown(request.headers.get('accept'));
         let cacheVariant = 'std';
-        if (botInfo.isWhiteBot) {
+        if (wantsMarkdown) {
+          cacheVariant = 'markdown';
+        } else if (botInfo.isWhiteBot) {
           cacheVariant = 'whitebot';
         } else if (isNRI) {
           cacheVariant = 'nri';
@@ -856,6 +860,26 @@ export default {
 
     // Clean Edge Caching headers with Stale-While-Revalidate, Stale-If-Error longevity and Granular Cache-Tag
     if (isHtml && !bypassCache) {
+      response.headers.set('Vary', 'Accept, Accept-Encoding, User-Agent');
+
+      // Markdown for Agents: Accept: text/markdown content negotiation
+      if (response.status === 200 && acceptsMarkdown(request.headers.get('accept'))) {
+        const html = await response.text();
+        const markdown = htmlToCleanMarkdown(html, url.toString());
+        const tokens = estimateMarkdownTokens(markdown);
+        return new Response(markdown, {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/markdown; charset=utf-8',
+            'Vary': 'Accept, Accept-Encoding, User-Agent',
+            'x-markdown-tokens': String(tokens),
+            'Content-Signal': 'ai-train=yes, ai-search=yes',
+            'Cache-Control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400',
+            'X-Robots-Tag': pathname.startsWith('/properties') ? 'noindex, follow' : 'index, follow'
+          }
+        });
+      }
+
       response.headers.set(
         'Cache-Control',
         'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=2592000'

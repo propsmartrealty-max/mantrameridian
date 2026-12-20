@@ -27,6 +27,7 @@ import worker, {
   FORTRESS_SECURITY_HEADERS
 } from '../workers/seo-edge-worker.ts';
 import { identifyWhiteBot } from '../src/utils/bot-detection.ts';
+import { acceptsMarkdown, htmlToCleanMarkdown, estimateMarkdownTokens } from '../src/utils/markdown-negotiation.ts';
 import { coreBrandQueries, coreBrandQueriesLower, brandPermutations, defaultMetaKeywords, resolveRouteKeywords } from '../src/data/keywords.ts';
 import { resolveProgrammaticSlug } from '../src/data/programmatic-seo-matrix.ts';
 
@@ -733,6 +734,46 @@ runTest('resolveRouteKeywords dynamically resolves Google Keyword Planner cluste
   assert.ok(progData);
   assert.ok(progData.keywords.includes('2 BHK Riverside Residences'));
   assert.ok(progData.keywordsList.length >= 10);
+});
+
+// -----------------------------------------------------------------------------
+// 17. Markdown for Agents Content Negotiation Tests
+// -----------------------------------------------------------------------------
+await runAsyncTest('Markdown for Agents negotiates Accept: text/markdown and strips HTML formatting cleanly', async () => {
+  assert.equal(acceptsMarkdown('text/markdown'), true);
+  assert.equal(acceptsMarkdown('text/markdown, text/html;q=0.9'), true);
+  assert.equal(acceptsMarkdown('text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'), false);
+  assert.equal(acceptsMarkdown('text/markdown;q=0, text/html;q=1.0'), false);
+
+  const sampleHtml = `<!DOCTYPE html><html><head><title>Mantra Meridian</title><meta name="description" content="8-acre riverfront homes" /></head><body><nav>Skip Nav</nav><main><h1>Mantra Meridian Riverside</h1><p>Starting from <strong>₹1.29 Cr*</strong> in <a href="/balewadi/">Balewadi</a>.</p><table><tr><th>Type</th><th>Area</th></tr><tr><td>2 BHK</td><td>815 sq.ft.</td></tr></table></main><footer>Copyright</footer></body></html>`;
+  const md = htmlToCleanMarkdown(sampleHtml, 'https://mantrameridianriverside.com/');
+  assert.ok(md.includes('title: "Mantra Meridian"'));
+  assert.ok(md.includes('# Mantra Meridian Riverside'));
+  assert.ok(md.includes('**₹1.29 Cr***'));
+  assert.ok(md.includes('[Balewadi](/balewadi/)'));
+  assert.ok(md.includes('| Type | Area |'));
+  assert.ok(!md.includes('Skip Nav'));
+  assert.ok(!md.includes('Copyright'));
+  assert.ok(estimateMarkdownTokens(md) > 10);
+
+  const mdEnv = {
+    ASSETS: {
+      fetch: async () => new Response(sampleHtml, {
+        status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' }
+      })
+    }
+  };
+  const mdReq = new Request('https://mantrameridianriverside.com/', {
+    headers: { 'User-Agent': 'ClaudeBot/1.0', 'Accept': 'text/markdown' }
+  });
+  const mdRes = await worker.fetch(mdReq, mdEnv, mockCtx);
+  assert.equal(mdRes.status, 200);
+  assert.ok((mdRes.headers.get('content-type') || '').includes('text/markdown'));
+  assert.ok((mdRes.headers.get('vary') || '').includes('Accept'));
+  assert.ok(Number(mdRes.headers.get('x-markdown-tokens')) > 0);
+  const mdBody = await mdRes.text();
+  assert.ok(mdBody.includes('# Mantra Meridian'));
 });
 
 // -----------------------------------------------------------------------------
