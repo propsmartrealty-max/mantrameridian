@@ -203,6 +203,66 @@ export const faqsData: FAQItem[] = [
     category: "amenities",
     question: "What security, power backup, and water sustainability systems are installed?",
     answer: "The estate features 5-tier biometric and CCTV perimeter security, video door phones in every residence, 100% DG power backup for common areas and elevators (plus residential inverter/DG points), rainwater harvesting, and an on-site Sewage Treatment Plant (STP) for landscape irrigation."
+  },
+  {
+    id: "stamp-duty-gst-pune-charges",
+    category: "pricing",
+    question: "What are the applicable Stamp Duty, Registration, and GST charges in Balewadi, Pune?",
+    answer: "Under Maharashtra statutory norms, under-construction residential units attract 5% GST (non-affordable segment), 7% Stamp Duty in Pune Municipal Corporation (PMC) limits (6% for women homebuyers under applicable state rebates), and ₹30,000 Registration charges."
+  },
+  {
+    id: "approved-banks-apf-home-loan",
+    category: "pricing",
+    question: "Which banks have Approved Project Finance (APF) for Mantra Meridian Riverside?",
+    answer: "Mantra Meridian Riverside holds APF approvals from State Bank of India (SBI), HDFC Bank, ICICI Bank, and Axis Bank, enabling streamlined domestic and NRI home loan sanctions up to 75–80% Loan-to-Value (LTV)."
+  },
+  {
+    id: "construction-linked-payment-plan",
+    category: "pricing",
+    question: "How does the Construction-Linked Payment (CLP) schedule work?",
+    answer: "Under the MahaRERA-compliant CLP schedule, buyers pay a 10% booking/allotment tranche followed by slab-linked instalments tied directly to structural Mivan formwork milestones, finishing, and final handover in June 2028."
+  },
+  {
+    id: "balewadi-wakad-river-bridge-access",
+    category: "location",
+    question: "How does the Balewadi–Wakad Mula River bridge improve Hinjewadi connectivity?",
+    answer: "The Balewadi–Wakad river bridge link provides a direct cross-river arterial route toward Wakad and Rajiv Gandhi Infotech Park (Hinjewadi Phase 1–3), cutting peak-hour travel time to roughly 12–14 minutes."
+  },
+  {
+    id: "schools-hospitals-near-mantra-meridian",
+    category: "location",
+    question: "Which top schools and hospitals are located near Mantra Meridian Balewadi?",
+    answer: "Leading institutions within 5–12 minutes include Vibgyor High School Balewadi, The Orchid School Baner, CM International School, Jupiter Hospital Baner (6 mins), and Manipal Hospital Baner (8 mins)."
+  },
+  {
+    id: "mivan-construction-benefits",
+    category: "overview",
+    question: "Why does Mantra Meridian use Mivan aluminum formwork construction?",
+    answer: "Monolithic Mivan aluminum formwork produces seismic-resistant RCC walls with superior waterproofing, zero brick-joint plaster cracks, faster slab cycle times, and smooth architectural finishes."
+  },
+  {
+    id: "maharera-verification-steps",
+    category: "rera",
+    question: "How can buyers independently verify MahaRERA P52100045688 online?",
+    answer: "Visit maharera.mahaonline.gov.in, select 'Registered Projects', enter P52100045688, and review the developer filings, sanctioned layout plans, quarterly construction updates, and June 2028 completion date."
+  },
+  {
+    id: "4-bhk-grand-estate-specifications",
+    category: "configurations",
+    question: "What makes the 4 BHK Grand Estates at Mantra Meridian unique?",
+    answer: "Spanning 1,920 to 2,180 sq.ft. of RERA carpet area (starting from ₹ 2.85 Cr*), the 4 BHK Grand Estates offer dual master suites, a private elevator foyer, separate utility quarters, and panoramic Mula River decks."
+  },
+  {
+    id: "clubhouse-and-pool-dimensions",
+    category: "amenities",
+    question: "What are the highlights of The Grand Pavilion Clubhouse at Mantra Meridian?",
+    answer: "The 20,000 sq.ft. Grand Pavilion Clubhouse anchors the 8-acre estate with a 25-metre temperature-controlled infinity lap pool, fitness centre, co-working lounges, indoor games, banquet hall, and wellness spa."
+  },
+  {
+    id: "nri-poa-remote-booking-process",
+    category: "overview",
+    question: "Can NRIs book and register a flat at Mantra Meridian without visiting Pune?",
+    answer: "Yes. NRIs in the UAE, US, UK, and Singapore can reserve digitally via NRE/NRO banking channels and complete Agreement for Sale registration through an Embassy-attested Special Power of Attorney (PoA)."
   }
 ];
 

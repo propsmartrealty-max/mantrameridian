@@ -439,6 +439,192 @@ export const journalArticles: JournalArticle[] = [
       "NRIs do not need to travel to Pune to complete unit reservation or Agreement for Sale registration. Through an Indian Embassy/Consulate-attested Special Power of Attorney (PoA) or adjudicated e-PoA, trusted family members or legal representatives can execute registration smoothly while the buyer tracks every construction milestone digitally."
     ],
     relatedSlugs: ["mantra-meridian-riverside-balewadi-complete-buyer-guide-2026", "pune-real-estate-market-outlook-2026-luxury-investment-guide"]
+  },
+  {
+    slug: "mantra-meridian-2-bhk-floor-plan-carpet-area-analysis",
+    title: "Mantra Meridian 2 BHK Balewadi: Carpet Area, Layout & Yield Analysis",
+    seoTitle: "Mantra Meridian 2 BHK Balewadi: Carpet & Price",
+    subtitle: "A technical floor-plan and financial dossier on the 785–845 sq.ft. RERA-carpet 2 BHK Contemporary Residences along the Mula River.",
+    category: "Buyer Guides",
+    author: "Meridian Architectural Research Cell",
+    publishDate: "December 2026",
+    isoDate: "2026-12-18T09:00:00+05:30",
+    readTime: "6 min read",
+    heroImage: "/assets/images/properties/mantra-meridian-gallery-106076887.webp",
+    summary: "Detailed architectural and ROI breakdown of Mantra Meridian Riverside's 2 BHK residences in Balewadi (785–845 sq.ft. RERA carpet, ₹1.29 Cr* onwards).",
+    keyTakeaways: [
+      "Usable MahaRERA carpet area spans 785 to 845 sq.ft. with zero wasted corridor space",
+      "Indicative starting price from ₹ 1.29 Cr* with Construction-Linked Payment (CLP) flexibility",
+      "Cross-ventilated layouts with riparian river-breeze balconies and full-height glazing",
+      "High corporate leasing demand from Hinjewadi Phase 1 & Balewadi High Street executives"
+    ],
+    content: [
+      "For young tech leaders, nuclear families, and yield-focused investors, the 2 BHK Contemporary Homes at Mantra Meridian Riverside represent the most accessible entry into an 8-acre riverfront estate in Balewadi.",
+      "Unlike compact 650 sq.ft. suburban apartments, Mantra Meridian's 2 BHK units span 785 to 845 sq.ft. of usable MahaRERA carpet area. Both bedrooms accommodate queen-to-king proportions, while the living-dining salon opens directly onto a wide river-breeze deck.",
+      "From a financial standpoint, starting from ₹ 1.29 Cr* with SBI, HDFC, and ICICI APF pre-approval allows buyers to leverage up to 80% home loan financing while capturing 4.2%–4.8% gross rental yields upon June 2028 handover."
+    ],
+    relatedSlugs: ["mantra-meridian-3-bhk-riverside-residences-guide", "mantra-meridian-riverside-balewadi-complete-buyer-guide-2026"],
+    faqs: [
+      {
+        question: "What is the exact RERA carpet area of 2 BHK flats in Mantra Meridian Balewadi?",
+        answer: "Mantra Meridian Riverside 2 BHK residences offer 785 to 845 sq.ft. of usable MahaRERA carpet area, starting from ₹ 1.29 Cr* onwards."
+      }
+    ]
+  },
+  {
+    slug: "mantra-meridian-3-bhk-riverside-residences-guide",
+    title: "Mantra Meridian 3 BHK Riverside Homes: Space, Orientation & Lifestyle",
+    seoTitle: "Mantra Meridian 3 BHK Balewadi: Plans & Views",
+    subtitle: "Why 1,120–1,240 sq.ft. corner-deck 3 BHK residences at Mantra Meridian outperform conventional Baner apartments.",
+    category: "Architecture",
+    author: "Meridian Architectural Research Cell",
+    publishDate: "December 2026",
+    isoDate: "2026-12-16T09:00:00+05:30",
+    readTime: "6 min read",
+    heroImage: "/assets/images/properties/mantra-meridian-gallery-63028088.webp",
+    summary: "Architectural review of Mantra Meridian Riverside's 3 BHK homes (1,120–1,240 sq.ft. RERA carpet, ₹1.75 Cr* onwards) featuring wraparound riverfront decks.",
+    keyTakeaways: [
+      "Generous 1,120 to 1,240 sq.ft. usable MahaRERA carpet area tailored for growing families",
+      "Wraparound corner decks oriented toward the 500-metre Mula River green buffer",
+      "Dedicated utility balconies, dual-aspect daylighting, and Vastu-compliant orientations",
+      "Indicative pricing from ₹ 1.75 Cr* with June 2028 MahaRERA-sanctioned completion"
+    ],
+    content: [
+      "As hybrid work and multi-generational family living reshape Pune's luxury housing demand, 3 BHK residences have emerged as Balewadi's core end-user category. At Mantra Meridian Riverside, the 3 BHK format spans 1,120 to 1,240 sq.ft. of RERA carpet area.",
+      "Every 3 BHK residence is engineered with a wraparound corner deck that frames unobstructed views of the Mula River promenade and the 75%+ vehicle-free landscaped podium below.",
+      "Starting from ₹ 1.75 Cr*, these homes sit 3 minutes from Balewadi High Street and 4 minutes from Pune Metro Line 3, delivering rare low-density privacy without sacrificing urban convenience."
+    ],
+    relatedSlugs: ["sky-duplex-vs-penthouse-luxury-living-pune", "mantra-meridian-4-bhk-grand-estates-balewadi"],
+    faqs: [
+      {
+        question: "What is the price and carpet area of 3 BHK apartments at Mantra Meridian?",
+        answer: "3 BHK Riverside Residences range from 1,120 to 1,240 sq.ft. of RERA carpet area with indicative pricing starting from ₹ 1.75 Cr* onwards."
+      }
+    ]
+  },
+  {
+    slug: "mantra-meridian-4-bhk-grand-estates-balewadi",
+    title: "Mantra Meridian 4 BHK Grand Estates: Low-Density Riverfront Luxury",
+    seoTitle: "Mantra Meridian 4 BHK Balewadi: Grand Estates",
+    subtitle: "Inside West Pune's flagship 1,920–2,180 sq.ft. single-level riverfront residences with dual master suites and private foyers.",
+    category: "Architecture",
+    author: "Meridian Architectural Research Cell",
+    publishDate: "December 2026",
+    isoDate: "2026-12-14T09:00:00+05:30",
+    readTime: "7 min read",
+    heroImage: "/assets/images/properties/mantra-meridian-gallery-993460122.webp",
+    summary: "Complete architectural dossier on Mantra Meridian's 4 BHK Grand Estates (1,920–2,180 sq.ft. RERA carpet, ₹2.85 Cr* onwards) in Balewadi, Pune.",
+    keyTakeaways: [
+      "Expansive 1,920 to 2,180 sq.ft. MahaRERA carpet area on a single horizontal plane",
+      "Dual master suites, private elevator foyer, and panoramic Mula River glazing",
+      "Exclusive access to the 20,000 sq.ft. Grand Pavilion Clubhouse and infinity pool",
+      "Indicative pricing from ₹ 2.85 Cr* onwards with covered EV-ready podium parking"
+    ],
+    content: [
+      "Designed for CXOs, business owners, and multi-generational families upgrading from older bungalows in Baner and Aundh, the 4 BHK Grand Estates at Mantra Meridian Riverside offer villa-scale proportions within a gated 8-acre sanctuary.",
+      "Spanning 1,920 to 2,180 sq.ft. of usable RERA carpet area, each estate features dual master suites, a private arrival foyer, separate service access, and expansive river-facing decks.",
+      "With indicative pricing starting from ₹ 2.85 Cr* and MahaRERA completion slated for June 2028 (P52100045688), these residences represent Balewadi's scarcest riverfront inventory."
+    ],
+    relatedSlugs: ["mantra-meridian-3-bhk-riverside-residences-guide", "sky-duplex-vs-penthouse-luxury-living-pune"],
+    faqs: [
+      {
+        question: "Do 4 BHK residences at Mantra Meridian include private foyers and EV parking?",
+        answer: "Yes, the 4 BHK Grand Estates (1,920–2,180 sq.ft. carpet, ₹2.85 Cr*+) feature private elevator foyers, dual master suites, and EV-ready covered podium parking."
+      }
+    ]
+  },
+  {
+    slug: "mantra-meridian-maharera-p52100045688-legal-dossier",
+    title: "MahaRERA P52100045688 Compliance & Legal Due-Diligence Artifact",
+    seoTitle: "Mantra Meridian MahaRERA P52100045688 Dossier",
+    subtitle: "Verified statutory approvals, escrow protections, SBI/HDFC APF status, and June 2028 handover milestones for Mantra Meridian Riverside.",
+    category: "Buyer Guides",
+    author: "Meridian Legal & RERA Desk",
+    publishDate: "December 2026",
+    isoDate: "2026-12-12T09:00:00+05:30",
+    readTime: "5 min read",
+    heroImage: "/assets/images/properties/mantra-meridian-gallery-221460870.webp",
+    summary: "Statutory verification artifact covering MahaRERA registration P52100045688, sanctioned PMC/PMRDA plans, bank APF approvals, and CLP payment schedule.",
+    keyTakeaways: [
+      "Official MahaRERA Registration Number: P52100045688 verifiable at maharera.mahaonline.gov.in",
+      "Targeted MahaRERA possession timeline: June 2028 with 70% statutory escrow protection",
+      "Approved Project Finance (APF) cleared with SBI, HDFC, ICICI Bank, and Axis Bank",
+      "Transparent Construction-Linked Payment (CLP) schedule tied to slab milestones"
+    ],
+    content: [
+      "Transparent statutory compliance is the bedrock of buyer confidence at Mantra Meridian Riverside. Registered under MahaRERA number P52100045688, every tower, carpet area, and June 2028 completion milestone is publicly auditable on the Maharashtra RERA portal.",
+      "Under RERA regulations, 70% of buyer collections are ring-fenced in a dedicated project escrow account solely for land and construction expenditure, ensuring timely Mivan aluminum formwork progress.",
+      "Prospective buyers and NRIs can verify title clearance, sanctioned floor plans, and bank APF letters (SBI, HDFC, ICICI, Axis) prior to unit reservation through our Documents Centre."
+    ],
+    relatedSlugs: ["mantra-meridian-riverside-balewadi-complete-buyer-guide-2026", "mivan-aluminum-formwork-construction-mantra-meridian"],
+    faqs: [
+      {
+        question: "How can I verify Mantra Meridian Riverside on the official MahaRERA website?",
+        answer: "Visit maharera.mahaonline.gov.in, open Registered Projects, and search for registration number P52100045688 to inspect sanctioned plans and June 2028 timelines."
+      }
+    ]
+  },
+  {
+    slug: "mantra-meridian-riverside-amenities-clubhouse-review",
+    title: "The Grand Pavilion & 30+ Resort Amenities at Mantra Meridian Riverside",
+    seoTitle: "Mantra Meridian Amenities & 20,000 Sq.Ft Club",
+    subtitle: "Exploring the 20,000 sq.ft. central clubhouse, 25m temperature-controlled infinity pool, and 500m Mula River boardwalk.",
+    category: "Lifestyle",
+    author: "Meridian Architectural Research Cell",
+    publishDate: "December 2026",
+    isoDate: "2026-12-10T09:00:00+05:30",
+    readTime: "6 min read",
+    heroImage: "/assets/images/properties/mantra-meridian-gallery-106076887.webp",
+    summary: "Complete walkthrough of Mantra Meridian Riverside's 30+ lifestyle amenities across 8 vehicle-free acres in Balewadi, Pune.",
+    keyTakeaways: [
+      "20,000 sq.ft. Grand Pavilion Clubhouse with co-working lounges, indoor games & banquet hall",
+      "25-metre temperature-controlled infinity lap pool overlooking the Mula River greens",
+      "500-metre dedicated riverside promenade, yoga deck, pet park & senior citizen pavilion",
+      "Over 75% open landscaped green space with 100% vehicle-free ground podiums"
+    ],
+    content: [
+      "Luxury living at Mantra Meridian Riverside extends far beyond apartment walls. Over 75% of the 8-acre masterplan is preserved as vehicle-free landscaped greens, anchored by a 20,000 sq.ft. central clubhouse—The Grand Pavilion.",
+      "Residents enjoy year-round wellness at the 25-metre temperature-controlled infinity lap pool, fully equipped fitness studio, spa & sauna suites, and tranquil meditation lawns bordering the 500-metre Mula Riverfront boardwalk.",
+      "Thoughtful intergenerational zoning ensures dedicated play zones for children, acoustic co-working pods for remote professionals, a fenced pet park, and step-free ramps for senior citizens."
+    ],
+    relatedSlugs: ["architecture-of-light-riverside-living-meridian", "mula-riverfront-development-pune-balewadi-property-value"],
+    faqs: [
+      {
+        question: "What is the size of the clubhouse and open space at Mantra Meridian Riverside?",
+        answer: "The estate features a 20,000 sq.ft. Grand Pavilion Clubhouse, a 25m temperature-controlled infinity pool, a 500m riverfront boardwalk, and over 75% open green space."
+      }
+    ]
+  },
+  {
+    slug: "balewadi-property-rates-2026-capital-appreciation",
+    title: "Balewadi Property Rates 2026: Price Trends, Rental Yields & Appreciation",
+    seoTitle: "Balewadi Property Rates 2026: Appreciation Guide",
+    subtitle: "Data-backed analysis of Balewadi residential price trends, Metro Line 3 impact, and why riverfront estates outperform.",
+    category: "Investment",
+    author: "Meridian Market Intelligence",
+    publishDate: "December 2026",
+    isoDate: "2026-12-08T09:00:00+05:30",
+    readTime: "7 min read",
+    heroImage: "/assets/images/properties/mantra-meridian-gallery-63028088.webp",
+    summary: "2026 micromarket report on Balewadi property prices, 4.0%–4.8% rental yields, and long-term capital appreciation drivers.",
+    keyTakeaways: [
+      "Balewadi Grade-A residential values appreciated 11–14% YoY on Metro Line 3 & riverfront catalysts",
+      "Gross rental yields range between 4.0% and 4.8% driven by Hinjewadi & Baner corporate demand",
+      "River-facing land parcels in Balewadi represent finite, non-replicable supply",
+      "Mantra Meridian offers entry from ₹ 1.29 Cr* with June 2028 RERA possession"
+    ],
+    content: [
+      "Balewadi has transitioned from an emerging Baner extension into West Pune's highest-performing luxury residential micromarket. Anchored by Balewadi High Street and immediate access to the Mumbai–Pune Expressway, capital values have posted 11–14% annualized growth.",
+      "Two major infrastructure catalysts—PMRDA Pune Metro Line 3 (Balewadi Stadium Station just 1.4 km away) and the Mula Riverfront Development—are compressing commute times to Hinjewadi Phase 1 and Shivajinagar CBD.",
+      "For investors evaluating 2026 entry, riverfront gated communities like Mantra Meridian Riverside combine scarce natural frontage with institutional MahaRERA transparency (P52100045688), positioning them for resilient appreciation through 2028 and beyond."
+    ],
+    relatedSlugs: ["pune-real-estate-market-outlook-2026-luxury-investment-guide", "baner-vs-balewadi-vs-mahalunge-real-estate-investment-2026"],
+    faqs: [
+      {
+        question: "Why are Balewadi property rates appreciating faster than neighboring suburbs?",
+        answer: "Balewadi combines Balewadi High Street lifestyle, 12-minute Hinjewadi IT Park access, PMRDA Metro Line 3, and scarce Mula Riverfront land parcels, driving 11–14% annual appreciation."
+      }
+    ]
   }
 ];
 
