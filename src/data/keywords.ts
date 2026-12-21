@@ -45,7 +45,6 @@ export const majorGoogleQueries: readonly string[] = [
   "Mantra Meridian",
   "Mantra Meridian Balewadi",
   "Mantra Riverside Balewadi",
-  "Mantra Riverride Balewadi",
   "Mantra Meridian Riverside Balewadi"
 ] as const;
 
@@ -54,7 +53,6 @@ export const majorGoogleQueriesLower: readonly string[] = [
   "mantra meridian",
   "mantra meridian balewadi",
   "mantra riverside balewadi",
-  "mantra riverride balewadi",
   "mantra meridian riverside balewadi"
 ] as const;
 
@@ -70,12 +68,7 @@ export const brandPermutations: string[] = [
   "Mantra Meridian Balewadi",
 
   // Major Google Query Variations & Combinations
-  "Mantra Riverride Balewadi",
   "Mantra Meridian Riverside Balewadi",
-  "Mantra Riverride",
-  "Riverride Balewadi Mantra",
-  "Riverride Mantra Balewadi",
-  "Mantra Riverride Pune",
   "Meridian Mantra Balewadi",
   "Riverside Mantra Balewadi",
   "Balewadi Mantra Meridian",
@@ -149,14 +142,7 @@ export const brandPermutations: string[] = [
   "Mantra Riverside Balewadi Official Website",
   "Mantra Meridian Riverside Official Website",
 
-  // Phonetic, Spacing & Common Query Variations
-  "Mantra Riverride",
-  "Mantra Riverride Balewadi",
-  "Mantra Riverride Riverside",
-  "Mantra Maridian",
-  "Mantra Maridian Balewadi",
-  "Mantra Maridian Riverside",
-  "Mantra Maridian Riverside Balewadi",
+  // Canonical Spacing & Location Variations
   "Mantra River Side",
   "Mantra River Side Balewadi",
   "Mantra Meridian River Side",
@@ -1888,7 +1874,7 @@ export function resolveRouteKeywords(pathname: string): ResolvedRouteKeywords {
     if (progData) {
       return {
         targetKeywords: progData.keywords,
-        brandAliases: "Mantra Meridian, Mantra Balewadi, Mantra Riverside, Mantra Riverside Balewadi, Mantra Meridian Balewadi, Mantra Riverride Balewadi, Mantra Meridian Riverside Balewadi",
+        brandAliases: "Mantra Meridian, Mantra Balewadi, Mantra Riverside, Mantra Riverside Balewadi, Mantra Meridian Balewadi, Mantra Meridian Riverside Balewadi",
         searchAuthority: `Mantra Meridian ${progData.typologyName} | Mantra Riverside ${progData.locationName} | MahaRERA P52100045688`,
         edgeKeywordsHeader: "mantra meridian, mantra balewadi, mantra riverside, mantra riverside balewadi, mantra meridian balewadi",
         keywordsList: progData.keywordsList
@@ -2072,7 +2058,7 @@ export function resolveRouteKeywords(pathname: string): ResolvedRouteKeywords {
   if (cleanPath === '/balewadi') {
     return {
       targetKeywords: balewadiKeywordsList,
-      brandAliases: "Mantra Balewadi, Mantra Meridian, Mantra Meridian Balewadi, Mantra Riverside Balewadi, Mantra Riverride Balewadi, Mantra Meridian Riverside Balewadi, Balewadi Mantra Meridian, Balewadi Mantra Riverside",
+      brandAliases: "Mantra Balewadi, Mantra Meridian, Mantra Meridian Balewadi, Mantra Riverside Balewadi, Mantra Meridian Riverside Balewadi, Balewadi Mantra Meridian, Balewadi Mantra Riverside",
       searchAuthority: "Mantra Balewadi | Mantra Meridian Balewadi | Mantra Riverside Balewadi",
       edgeKeywordsHeader: "mantra meridian, mantra balewadi, mantra riverside, mantra riverside balewadi, mantra meridian balewadi",
       keywordsList: balewadiKeywords
@@ -2176,7 +2162,7 @@ export function resolveRouteKeywords(pathname: string): ResolvedRouteKeywords {
     ];
     return {
       targetKeywords: kw.join(', '),
-      brandAliases: "Mantra Riverside, Mantra Meridian Riverside, Mantra Riverside Balewadi, Mantra Riverride Balewadi",
+      brandAliases: "Mantra Riverside, Mantra Meridian Riverside, Mantra Riverside Balewadi",
       searchAuthority: "Mantra Riverside Balewadi Riverfront Living | MahaRERA P52100045688",
       edgeKeywordsHeader: "mantra meridian, mantra balewadi, mantra riverside, mantra riverside balewadi, mantra meridian balewadi",
       keywordsList: kw
@@ -2227,7 +2213,7 @@ export function resolveRouteKeywords(pathname: string): ResolvedRouteKeywords {
     cleanPath === '/explore'
   ) {
     const targetKws = 'mantra meridian, mantra balewadi, mantra riverside, mantra riverside balewadi, mantra meridian balewadi, mantra riverride balewadi, mantra meridian riverside balewadi, mantra maridian, mantra river side, mantra meridian pune, mantra riverside pune, mantra balewadi duplex, luxury 2 3 4 bhk flats balewadi pune';
-    const brandAliases = 'Mantra Meridian, Mantra Balewadi, Mantra Riverside, Mantra Riverside Balewadi, Mantra Meridian Balewadi, Mantra Riverride Balewadi, Mantra Meridian Riverside Balewadi, Mantra Maridian, Mantra River Side Balewadi, Mantra Meridian Pune';
+    const brandAliases = 'Mantra Meridian, Mantra Balewadi, Mantra Riverside, Mantra Riverside Balewadi, Mantra Meridian Balewadi, Mantra Meridian Riverside Balewadi, Mantra River Side Balewadi, Mantra Meridian Pune';
     return {
       targetKeywords: targetKws,
       brandAliases,
@@ -2240,7 +2226,7 @@ export function resolveRouteKeywords(pathname: string): ResolvedRouteKeywords {
   // 11. Default / Root Homepage & Fallback
   return {
     targetKeywords: 'mantra meridian, mantra balewadi, mantra riverside, mantra riverside balewadi, mantra meridian balewadi, mantra riverride balewadi, mantra meridian riverside balewadi, mantra maridian, mantra river side, mantra meridian pune, mantra riverside pune, mantra balewadi duplex, luxury 2 3 4 bhk flats balewadi pune',
-    brandAliases: 'Mantra Meridian, Mantra Balewadi, Mantra Riverside, Mantra Riverside Balewadi, Mantra Meridian Balewadi, Mantra Riverride Balewadi, Mantra Meridian Riverside Balewadi, Mantra Maridian, Mantra River Side Balewadi, Mantra Meridian Pune',
+    brandAliases: 'Mantra Meridian, Mantra Balewadi, Mantra Riverside, Mantra Riverside Balewadi, Mantra Meridian Balewadi, Mantra Meridian Riverside Balewadi, Mantra River Side Balewadi, Mantra Meridian Pune',
     searchAuthority: "Mantra Meridian Balewadi | Mantra Riverside Balewadi | MahaRERA P52100045688",
     edgeKeywordsHeader: "mantra meridian, mantra balewadi, mantra riverside, mantra riverside balewadi, mantra meridian balewadi",
     keywordsList: [...coreBrandQueries, ...brandPermutations.slice(0, 10)]

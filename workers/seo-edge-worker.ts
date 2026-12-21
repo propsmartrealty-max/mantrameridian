@@ -676,30 +676,7 @@ export default {
             );
           }
         })
-        // 6B. Marketing Script Stripping for Googlebot to maximize 5-second WRS Render Budget
-        .on('script', {
-          element(el: any) {
-            if (botInfo.shouldStripMarketingScripts) {
-              const src = el.getAttribute('src') || '';
-              if (
-                src.includes('googletagmanager.com/gtm.js') ||
-                src.includes('google-analytics.com') ||
-                src.includes('connect.facebook.net') ||
-                el.getAttribute('id') === 'google-tag-manager'
-              ) {
-                el.remove();
-              }
-            }
-          }
-        })
-        // 6C. Identical DOM for bots and humans (zero cloaking / bot-only attribute mutation)
-        .on('[hidden]', {
-          element(el: any) {
-            if (botInfo.isWhiteBot) {
-              el.removeAttribute('hidden');
-            }
-          }
-        })
+        // 6B. Identical DOM for bots and humans (zero cloaking / bot-only script stripping or attribute mutation)
         // 6D. Google SERP Snippet Defense (blocks statutory disclaimers from snippets)
         .on('.legal-disclaimer, [data-nosnippet-candidate], footer small, .disclaimer, [data-nosnippet]', {
           element(el: any) {

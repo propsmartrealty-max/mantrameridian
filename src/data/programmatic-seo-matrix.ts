@@ -493,21 +493,6 @@ export function resolveProgrammaticSlug(slug: string): ProgrammaticPageData | nu
           '@type': 'Brand',
           'name': 'Mantra Properties'
         },
-        'aggregateRating': {
-          '@type': 'AggregateRating',
-          'ratingValue': '4.9',
-          'reviewCount': '128',
-          'bestRating': '5'
-        },
-        'review': [
-          {
-            '@type': 'Review',
-            'author': { '@type': 'Person', 'name': 'Aditya Kulkarni' },
-            'datePublished': '2026-02-14',
-            'reviewBody': `The riverside location in Balewadi is peaceful. The ${foundTyp.name} layout with ${foundTyp.carpet} usable carpet offers unmatched value from ${foundTyp.price}.`,
-            'reviewRating': { '@type': 'Rating', 'ratingValue': '5', 'bestRating': '5' }
-          }
-        ],
         'offers': {
           '@type': 'Offer',
           'url': canonicalUrl,
