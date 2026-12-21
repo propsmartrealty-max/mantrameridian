@@ -362,6 +362,19 @@ export const onRequest = defineMiddleware(async (context, next) => {
             );
           }
 
+          if (!el.getAttribute('width') && !el.getAttribute('height')) {
+            if (isHero) {
+              el.setAttribute('width', '1600');
+              el.setAttribute('height', '900');
+            } else if (currentAlt.toLowerCase().includes('qr') || src.toLowerCase().includes('qr')) {
+              el.setAttribute('width', '200');
+              el.setAttribute('height', '200');
+            } else {
+              el.setAttribute('width', '1200');
+              el.setAttribute('height', '800');
+            }
+          }
+
           if (isHero) {
             el.setAttribute('fetchpriority', 'high');
             el.setAttribute('decoding', 'sync');

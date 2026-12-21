@@ -262,7 +262,7 @@ const residenceKeywords = getConfigurationKeywords(residence.slug, residence.nam
         </button>
       </div>
 
-      <FloorPlanViewer client:load defaultResidenceId={residence.id} />
+      <FloorPlanViewer client:visible defaultResidenceId={residence.id} />
     </div>
 
     {/* Room by Room Dimensions Table */}
