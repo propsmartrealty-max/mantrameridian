@@ -63,15 +63,20 @@
 /pune-property                          /pune-real-estate/                         301
 /pune-investment                        /pune-real-estate/                         301
 
-# 5. Major Search Query Permutations & Phonetic Typo Hardening
+# 5. Consolidate Overlapping Brand Permutations to Canonical Homepage (Zero Doorway Overlap)
+/mantra-meridian/                       /                                          301
+/mantra-balewadi/                       /                                          301
+/mantra-riverside/                      /                                          301
+/mantra-riverside-balewadi/             /                                          301
+/mantra-meridian-balewadi/              /                                          301
 /mantra-meridian-riverside-balewadi     /mantra-meridian-riverside-balewadi/       301
-/mantra-riverride                       /mantra-riverside/                         301
-/mantra-riverride-balewadi              /mantra-riverside-balewadi/                301
-/meridian-mantra                        /mantra-meridian/                          301
-/meridian-mantra-balewadi               /mantra-meridian-balewadi/                 301
-/riverside-mantra                       /mantra-riverside/                         301
-/riverside-mantra-balewadi              /mantra-riverside-balewadi/                301
-/balewadi-mantra                        /mantra-balewadi/                          301
-/balewadi-mantra-meridian               /mantra-meridian-balewadi/                 301
-/balewadi-mantra-riverside              /mantra-riverside-balewadi/                301
+/mantra-riverride                       /                                          301
+/mantra-riverride-balewadi              /                                          301
+/meridian-mantra                        /                                          301
+/meridian-mantra-balewadi               /                                          301
+/riverside-mantra                       /                                          301
+/riverside-mantra-balewadi              /                                          301
+/balewadi-mantra                        /                                          301
+/balewadi-mantra-meridian               /                                          301
+/balewadi-mantra-riverside              /                                          301
 
