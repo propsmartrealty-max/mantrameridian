@@ -149,6 +149,18 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return Response.redirect(`${url.origin}${pathname}/${url.search}`, 301);
   }
 
+  // D. Consolidate overlapping brand-permutation doorway routes to canonical homepage (301)
+  const CONSOLIDATED_BRAND_PATHS = new Set([
+    '/mantra-meridian/',
+    '/mantra-balewadi/',
+    '/mantra-riverside/',
+    '/mantra-riverside-balewadi/',
+    '/mantra-meridian-balewadi/',
+  ]);
+  if (CONSOLIDATED_BRAND_PATHS.has(pathname)) {
+    return Response.redirect('https://mantrameridianriverside.com/', 301);
+  }
+
   // 3. Extract Cloudflare Edge Geo-Intelligence
   const cfCountry = request.headers.get('cf-ipcountry') || 'IN';
   const cfCity = request.headers.get('cf-ipcity') || 'Pune';
