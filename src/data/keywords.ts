@@ -2212,7 +2212,7 @@ export function resolveRouteKeywords(pathname: string): ResolvedRouteKeywords {
     cleanPath === '/mantra-meridian-riverside' ||
     cleanPath === '/explore'
   ) {
-    const targetKws = 'mantra meridian, mantra balewadi, mantra riverside, mantra riverside balewadi, mantra meridian balewadi, mantra riverride balewadi, mantra meridian riverside balewadi, mantra maridian, mantra river side, mantra meridian pune, mantra riverside pune, mantra balewadi duplex, luxury 2 3 4 bhk flats balewadi pune';
+    const targetKws = 'mantra meridian, mantra balewadi, mantra riverside, mantra riverside balewadi, mantra meridian balewadi, mantra meridian riverside balewadi, mantra river side, mantra meridian pune, mantra riverside pune, mantra balewadi duplex, luxury 2 3 4 bhk flats balewadi pune';
     const brandAliases = 'Mantra Meridian, Mantra Balewadi, Mantra Riverside, Mantra Riverside Balewadi, Mantra Meridian Balewadi, Mantra Meridian Riverside Balewadi, Mantra River Side Balewadi, Mantra Meridian Pune';
     return {
       targetKeywords: targetKws,
@@ -2225,7 +2225,7 @@ export function resolveRouteKeywords(pathname: string): ResolvedRouteKeywords {
 
   // 11. Default / Root Homepage & Fallback
   return {
-    targetKeywords: 'mantra meridian, mantra balewadi, mantra riverside, mantra riverside balewadi, mantra meridian balewadi, mantra riverride balewadi, mantra meridian riverside balewadi, mantra maridian, mantra river side, mantra meridian pune, mantra riverside pune, mantra balewadi duplex, luxury 2 3 4 bhk flats balewadi pune',
+    targetKeywords: 'mantra meridian, mantra balewadi, mantra riverside, mantra riverside balewadi, mantra meridian balewadi, mantra meridian riverside balewadi, mantra river side, mantra meridian pune, mantra riverside pune, mantra balewadi duplex, luxury 2 3 4 bhk flats balewadi pune',
     brandAliases: 'Mantra Meridian, Mantra Balewadi, Mantra Riverside, Mantra Riverside Balewadi, Mantra Meridian Balewadi, Mantra Meridian Riverside Balewadi, Mantra River Side Balewadi, Mantra Meridian Pune',
     searchAuthority: "Mantra Meridian Balewadi | Mantra Riverside Balewadi | MahaRERA P52100045688",
     edgeKeywordsHeader: "mantra meridian, mantra balewadi, mantra riverside, mantra riverside balewadi, mantra meridian balewadi",
